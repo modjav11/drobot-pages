@@ -1,0 +1,617 @@
+/* ==========================================================
+   Vista Productos (#/productos; antes Servicios): galería editorial asimétrica
+   ========================================================== */
+.services-view {
+  position: relative;
+  min-height: calc(100vh - 2 * var(--frame));
+  min-height: calc(100dvh - 2 * var(--frame));
+  margin: var(--frame);
+  padding:
+    calc(var(--nav-height) + clamp(2.5rem, 6vw, 5rem))
+    max(5vw, 1.25rem)
+    clamp(4rem, 8vw, 7rem);
+  overflow-x: clip;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(18, 59, 104, 0.04) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(18, 59, 104, 0.04) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(180deg, var(--ice) 0, var(--white) 720px);
+}
+
+/* ---------- Encabezado ---------- */
+.svc-intro {
+  max-width: 1320px;
+  margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.svc-intro-head {
+  grid-column: 1 / 8;
+}
+
+.svc-intro h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 7.25rem);
+  line-height: 0.98;
+}
+
+.svc-intro-copy {
+  grid-column: 9 / 13;
+}
+
+.svc-intro-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.svc-intro-copy .svc-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.svc-count strong {
+  color: var(--deep);
+  font-size: 2.5rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* ---------- Distribución: galería + panel lateral ---------- */
+.svc-layout {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  align-items: start;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* Mosaico de 12 columnas. Solo se indican tramos: el orden de lectura
+   sigue al de los datos (01 → 07). */
+.svc-gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: clamp(72px, 6.4vw, 96px);
+  gap: 10px;
+}
+
+.svc-tile.is-feature  { grid-column: span 8;  grid-row: span 4; }
+.svc-tile.is-tall     { grid-column: span 4;  grid-row: span 4; }
+.svc-tile.is-wide     { grid-column: span 8;  grid-row: span 2; }
+.svc-tile.is-small    { grid-column: span 4;  grid-row: span 2; }
+.svc-tile.is-panorama { grid-column: span 12; grid-row: span 3; }
+
+/* ---------- Tarjeta ---------- */
+.svc-tile {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 6px;
+  background: var(--deep);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 0.3s ease;
+}
+
+.svc-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Superficie de marca mientras no hay fotografía (no simula una foto). */
+.svc-surface {
+  display: grid;
+  place-items: center;
+}
+
+.tone-deep .svc-surface {
+  color: #8ec5ff;
+  background:
+    radial-gradient(ellipse at 72% 28%, rgba(38, 118, 201, 0.55), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(160deg, #1b4f86 0%, var(--deep) 55%, #0d2c4f 100%);
+}
+
+.tone-blue .svc-surface {
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.2), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(150deg, #2f84d8 0%, var(--blue) 45%, #1b5fa6 100%);
+}
+
+.tone-ice .svc-surface {
+  color: var(--blue);
+  background:
+    linear-gradient(rgba(18, 59, 104, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(18, 59, 104, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(150deg, var(--soft) 0%, var(--ice) 100%);
+}
+
+.svc-surface-icon {
+  width: clamp(44px, 20%, 120px);
+  height: auto;
+  opacity: 0.9;
+  transition: opacity 0.4s ease;
+}
+
+/* El icono cede protagonismo al texto cuando este se revela. */
+.svc-tile:hover .svc-surface-icon,
+.svc-tile:has(.svc-trigger:focus-visible) .svc-surface-icon,
+.svc-tile:has(.svc-trigger[aria-expanded="true"]) .svc-surface-icon {
+  opacity: 0.3;
+}
+
+/* Solo en desarrollo. */
+.svc-pending {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0.3rem 0.55rem;
+  border: 1px dashed var(--deep);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--deep);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.svc-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(13, 44, 79, 0.62);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  pointer-events: none;
+}
+
+/* Toda la tarjeta es el botón: abre la descripción ampliada. */
+.svc-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Degradado azul profundo que aparece con hover, foco o selección. */
+.svc-trigger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(13, 44, 79, 0.94) 0%,
+    rgba(18, 59, 104, 0.74) 42%,
+    rgba(18, 59, 104, 0.14) 78%,
+    rgba(18, 59, 104, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.svc-title {
+  max-width: 26ch;
+  font-size: clamp(1.15rem, 1.6vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.is-feature .svc-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+}
+
+.is-panorama .svc-title {
+  max-width: 34ch;
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+}
+
+.svc-summary {
+  display: -webkit-box;
+  max-width: 46ch;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: #d6e4f3;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.svc-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+  color: #8ec5ff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.svc-more svg {
+  box-sizing: content-box;
+  width: 14px;
+  height: 14px;
+  padding: 4px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.svc-title,
+.svc-summary,
+.svc-more {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc-summary {
+  transition-delay: 0.05s;
+}
+
+.svc-more {
+  transition-delay: 0.1s;
+}
+
+/* Estados revelados: hover (ratón), foco por teclado o seleccionada. */
+.svc-tile:hover .svc-trigger::before,
+.svc-trigger:focus-visible::before,
+.svc-trigger[aria-expanded="true"]::before {
+  opacity: 1;
+}
+
+.svc-tile:hover :is(.svc-title, .svc-summary, .svc-more),
+.svc-trigger:focus-visible :is(.svc-title, .svc-summary, .svc-more),
+.svc-trigger[aria-expanded="true"] :is(.svc-title, .svc-summary, .svc-more) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .svc-tile:hover .svc-media {
+    transform: scale(1.045);
+  }
+}
+
+.svc-tile:has(.svc-trigger:focus-visible) .svc-media {
+  transform: scale(1.045);
+}
+
+.svc-trigger:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -8px;
+  border-radius: 6px;
+}
+
+.svc-tile:has(.svc-trigger:focus-visible) {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+
+.svc-tile:has(.svc-trigger[aria-expanded="true"]) {
+  box-shadow:
+    0 0 0 2px var(--blue),
+    0 18px 40px -24px rgba(18, 59, 104, 0.6);
+}
+
+/* ---------- Aparición al desplazarse ---------- */
+.svc-gallery.is-ready .svc-tile {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s ease var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    box-shadow 0.3s ease;
+}
+
+.svc-gallery.is-ready .svc-tile .svc-media {
+  scale: 1.06;
+}
+
+.svc-gallery.is-ready .svc-tile.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.svc-gallery.is-ready .svc-tile.is-visible .svc-media {
+  scale: 1;
+}
+
+/* ---------- Descripción ampliada ---------- */
+.svc-aside {
+  position: sticky;
+  top: calc(var(--frame) + var(--nav-height) + 1.25rem);
+}
+
+.svc-detail {
+  --focus: #8ec5ff;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 440px;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  overflow: hidden;
+  border-radius: 6px;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(38, 118, 201, 0.5), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(160deg, #164675 0%, var(--deep) 55%, #0d2c4f 100%);
+  box-shadow: 0 28px 56px -36px rgba(18, 59, 104, 0.7);
+  scroll-margin: calc(var(--frame) + var(--nav-height) + 1rem) 0 1rem;
+  animation: svc-detail-in 0.35s ease;
+}
+
+.svc-detail.is-empty {
+  justify-content: center;
+}
+
+.svc-detail .eyebrow {
+  margin: 0;
+  color: #8ec5ff;
+}
+
+.svc-detail h2 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.svc-detail-text {
+  margin: 0;
+  color: #c9dbef;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.svc-detail-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.svc-detail-icon {
+  width: 48px;
+  height: 48px;
+  color: #8ec5ff;
+}
+
+.svc-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.svc-detail-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 100px;
+  background: var(--white);
+  color: var(--deep);
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.svc-detail-cta:hover {
+  background: var(--soft);
+}
+
+.svc-detail-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.svc-detail-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.svc-detail-round:hover {
+  border-color: #8ec5ff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@keyframes svc-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- Tablet y escritorio estrecho: panel bajo la tarjeta ---------- */
+@media (max-width: 1199px) {
+  .svc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svc-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    /* Al abrir la descripción, la tarjeta vecina rellena el hueco. */
+    grid-auto-flow: row dense;
+  }
+
+  .svc-tile.is-feature,
+  .svc-tile.is-wide,
+  .svc-tile.is-panorama,
+  .svc-gallery > .svc-detail {
+    grid-column: 1 / -1;
+  }
+
+  .svc-tile.is-tall,
+  .svc-tile.is-small {
+    grid-column: span 1;
+  }
+
+  .svc-gallery .svc-tile {
+    grid-row: auto;
+  }
+
+  .svc-tile.is-feature  { aspect-ratio: 16 / 9; }
+  .svc-tile.is-tall     { aspect-ratio: 4 / 5; }
+  .svc-tile.is-wide     { aspect-ratio: 21 / 9; }
+  .svc-tile.is-small    { aspect-ratio: 1 / 1; }
+  .svc-tile.is-panorama { aspect-ratio: 21 / 9; }
+
+  .svc-gallery > .svc-detail {
+    min-height: 0;
+  }
+}
+
+/* ---------- Móvil: una columna ---------- */
+@media (max-width: 759px) {
+  .services-view {
+    padding:
+      calc(var(--nav-height) + 2rem)
+      1.25rem
+      3.5rem;
+  }
+
+  .svc-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svc-intro-head,
+  .svc-intro-copy {
+    grid-column: 1;
+  }
+
+  .svc-intro h1 {
+    font-size: clamp(2.6rem, 12vw, 4rem);
+  }
+
+  .svc-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svc-tile.is-tall,
+  .svc-tile.is-small {
+    grid-column: 1;
+  }
+
+  .svc-tile.is-feature  { aspect-ratio: 4 / 3; }
+  .svc-tile.is-tall     { aspect-ratio: 4 / 5; }
+  .svc-tile.is-wide     { aspect-ratio: 16 / 9; }
+  .svc-tile.is-small    { aspect-ratio: 3 / 2; }
+  .svc-tile.is-panorama { aspect-ratio: 16 / 9; }
+}
+
+/* Sin hover (táctil) o pantalla pequeña: el título y el acceso a la
+   información siempre son visibles. */
+@media (hover: none), (max-width: 759px) {
+  .svc-trigger::before {
+    opacity: 1;
+    /* Franja corta: cubre solo el texto y no enturbia superficies claras. */
+    background: linear-gradient(
+      to top,
+      rgba(13, 44, 79, 0.94) 0%,
+      rgba(13, 44, 79, 0.8) 22%,
+      rgba(18, 59, 104, 0) 48%
+    );
+  }
+
+  .svc-title,
+  .svc-more {
+    opacity: 1;
+    transform: none;
+  }
+
+  .svc-summary {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-gallery.is-ready .svc-tile,
+  .svc-gallery.is-ready .svc-tile .svc-media {
+    opacity: 1;
+    transform: none;
+    scale: 1;
+    transition: none;
+  }
+
+  .svc-tile:hover .svc-media,
+  .svc-tile:has(.svc-trigger:focus-visible) .svc-media {
+    transform: none;
+  }
+
+  .svc-trigger::before,
+  .svc-title,
+  .svc-summary,
+  .svc-more,
+  .svc-detail-cta,
+  .svc-detail-round {
+    transition: none;
+  }
+
+  .svc-detail {
+    animation: none;
+  }
+}

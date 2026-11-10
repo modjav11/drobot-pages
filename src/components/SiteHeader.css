@@ -1,0 +1,527 @@
+/* Navegación principal. Usa los colores globales de styles.css. */
+:root {
+  --nav-height: 88px;
+}
+
+/* Dentro del marco blanco: alineada con los paneles de cada vista. */
+.site-header {
+  position: fixed;
+  top: var(--frame);
+  left: var(--frame);
+  right: var(--frame);
+  z-index: 20;
+  height: var(--nav-height);
+  color: var(--deep);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  transition: box-shadow 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 10px 30px -18px rgba(18, 59, 104, 0.35);
+}
+
+.site-header-inner {
+  height: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 max(4vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.site-header :is(a, button):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Logo oficial (blanco sobre transparente) recoloreado en azul profundo
+   mediante máscara; el archivo original no se modifica. */
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0.5rem 0;
+}
+
+.site-brand-logo {
+  display: block;
+  width: 232px;
+  aspect-ratio: 912 / 201;
+  background: var(--deep);
+  -webkit-mask: url('/drobot-logo.PNG') 48.8% 49.8% / 118.4% auto no-repeat;
+  mask: url('/drobot-logo.PNG') 48.8% 49.8% / 118.4% auto no-repeat;
+  transition: background-color 0.2s ease;
+}
+
+.site-brand:hover .site-brand-logo {
+  background: var(--blue);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.site-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: var(--deep);
+  font: inherit;
+  font-size: 0.975rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+/* Indicador inferior para hover y sección activa. */
+.site-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.site-nav-link:hover {
+  color: var(--blue);
+}
+
+.site-nav-link:hover::after,
+.site-nav-link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.site-nav-link[aria-current] {
+  color: var(--deep);
+  font-weight: 700;
+}
+
+/* ---------- Entradas con submenú ---------- */
+.site-nav-item {
+  position: relative;
+}
+
+.site-nav-row {
+  display: flex;
+  align-items: center;
+}
+
+.has-submenu .site-nav-link {
+  padding-right: 0.25rem;
+}
+
+.has-submenu .site-nav-link::after {
+  right: 0.25rem;
+}
+
+/* Sección activa a través de una de sus subpáginas. */
+.has-submenu.is-section-active > .site-nav-row .site-nav-link {
+  font-weight: 700;
+}
+
+.site-nav-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 44px;
+  margin-right: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--deep);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.site-nav-chevron svg {
+  transition: transform 0.25s ease;
+}
+
+.site-nav-chevron:hover,
+.has-submenu.is-expanded .site-nav-chevron {
+  color: var(--blue);
+}
+
+.has-submenu.is-expanded .site-nav-chevron svg {
+  transform: rotate(180deg);
+}
+
+/* Panel flotante: azul profundo translúcido con desenfoque. */
+.site-submenu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0.25rem;
+  width: max-content;
+  min-width: 290px;
+  max-width: 340px;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(18, 59, 104, 0.84);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 24px 48px -20px rgba(18, 59, 104, 0.55),
+    0 2px 6px rgba(18, 59, 104, 0.12);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s linear 0.2s;
+}
+
+/* Puente invisible entre la pestaña y el panel para no perder el hover. */
+.site-submenu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 16px;
+}
+
+.has-submenu.is-expanded .site-submenu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+.site-submenu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-submenu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 56px;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  border-radius: 11px;
+  color: var(--white);
+  transition: background-color 0.2s ease;
+}
+
+.site-submenu-link:hover,
+.site-submenu-link[aria-current] {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.site-header .site-submenu-link:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -2px;
+  border-radius: 11px;
+}
+
+.site-submenu-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--soft);
+}
+
+.site-submenu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.site-submenu-label {
+  font-size: 0.975rem;
+  font-weight: 600;
+}
+
+.site-submenu-link[aria-current] .site-submenu-label {
+  font-weight: 700;
+}
+
+.site-submenu-note {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.82rem;
+}
+
+.site-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 100px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 0.975rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.site-nav-cta:hover,
+.site-nav-cta[aria-current] {
+  background: var(--deep);
+}
+
+.site-nav-cta svg {
+  transition: transform 0.2s ease;
+}
+
+.site-nav-cta:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.site-menu-toggle {
+  display: none;
+}
+
+/* Móvil y tableta: menú desplegable. */
+@media (max-width: 1023px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .site-header-inner {
+    gap: 1rem;
+    padding: 0 1.25rem;
+  }
+
+  .site-brand-logo {
+    width: 176px;
+  }
+
+  .site-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -0.5rem;
+    padding: 0;
+    border: 1px solid var(--soft);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--deep);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .site-menu-toggle:hover,
+  .site-header.is-open .site-menu-toggle {
+    background: var(--ice);
+    border-color: var(--blue);
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - var(--nav-height) - 2 * var(--frame));
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem 1.5rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--soft);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: 0 24px 40px -24px rgba(18, 59, 104, 0.4);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+
+  .site-header.is-open .site-nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s;
+  }
+
+  .site-nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-nav-list li + li {
+    border-top: 1px solid var(--ice);
+  }
+
+  .site-nav-link {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 0.25rem;
+    font-size: 1.1rem;
+    text-align: left;
+  }
+
+  .site-nav-link::after {
+    left: 0.25rem;
+    right: auto;
+    width: 1.5rem;
+    bottom: 10px;
+  }
+
+  .site-nav-cta {
+    justify-content: center;
+    min-height: 52px;
+    font-size: 1.05rem;
+  }
+
+  /* Submenús como acordeones dentro del menú. */
+  .has-submenu .site-nav-link {
+    flex: 1;
+    padding-right: 0.25rem;
+  }
+
+  .site-nav-chevron {
+    width: 48px;
+    height: 48px;
+    margin: 0 -0.25rem 0 0;
+    border: 1px solid var(--soft);
+    border-radius: 12px;
+  }
+
+  .has-submenu.is-expanded .site-nav-chevron {
+    background: var(--ice);
+    border-color: var(--blue);
+  }
+
+  .site-submenu {
+    position: static;
+    display: grid;
+    grid-template-rows: 0fr;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: var(--ice);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    transition:
+      grid-template-rows 0.25s ease,
+      margin 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+
+  .site-submenu::before {
+    content: none;
+  }
+
+  .has-submenu.is-expanded .site-submenu {
+    grid-template-rows: 1fr;
+    margin-bottom: 0.75rem;
+    transition:
+      grid-template-rows 0.25s ease,
+      margin 0.25s ease,
+      visibility 0s;
+  }
+
+  .site-submenu-list {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .site-submenu-link {
+    min-height: 60px;
+    padding: 0.6rem 0.75rem;
+    color: var(--deep);
+  }
+
+  .site-submenu-link:hover,
+  .site-submenu-link[aria-current] {
+    background: var(--soft);
+  }
+
+  .site-header .site-submenu-link:focus-visible {
+    outline-color: var(--blue);
+  }
+
+  .site-submenu-icon {
+    border-color: var(--soft);
+    background: var(--white);
+    color: var(--blue);
+  }
+
+  .site-submenu-note {
+    color: var(--muted);
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header-inner {
+    padding: 0 1rem;
+  }
+
+  .site-brand-logo {
+    width: 152px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-nav,
+  .site-header.is-open .site-nav,
+  .site-nav-link,
+  .site-nav-link::after,
+  .site-nav-cta,
+  .site-nav-cta svg,
+  .site-nav-chevron,
+  .site-nav-chevron svg,
+  .site-submenu,
+  .has-submenu.is-expanded .site-submenu,
+  .site-submenu-link {
+    transition: none;
+  }
+}

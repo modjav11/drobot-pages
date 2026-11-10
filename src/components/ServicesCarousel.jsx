@@ -1,26 +1,7 @@
 import { useRef, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Map,
-  Video,
-  Code2,
-  GraduationCap,
-  Bot,
-  Printer,
-  Settings,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, Settings } from 'lucide-react';
 import { content } from '../data/content';
-
-const icons = [
-  Map,
-  Video,
-  Code2,
-  GraduationCap,
-  Bot,
-  Printer,
-  Settings,
-];
+import { serviceIcons as icons } from './serviceIcons';
 
 export default function ServicesCarousel({ reducedMotion = false }) {
   const [active, setActive] = useState(0);
@@ -63,7 +44,7 @@ export default function ServicesCarousel({ reducedMotion = false }) {
       className="carousel"
       role="region"
       aria-roledescription="carrusel"
-      aria-label="Servicios de Drobot"
+      aria-label="Productos de Drobot"
       onKeyDown={handleKeyDown}
     >
       <div
@@ -132,7 +113,7 @@ export default function ServicesCarousel({ reducedMotion = false }) {
         <div className="carousel-arrows">
           <button
             type="button"
-            aria-label="Servicio anterior"
+            aria-label="Producto anterior"
             onClick={() => move(-1)}
             disabled={count < 2}
           >
@@ -141,7 +122,7 @@ export default function ServicesCarousel({ reducedMotion = false }) {
 
           <button
             type="button"
-            aria-label="Servicio siguiente"
+            aria-label="Producto siguiente"
             onClick={() => move(1)}
             disabled={count < 2}
           >

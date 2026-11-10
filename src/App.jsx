@@ -1,8 +1,17 @@
-import { Suspense, useEffect, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import Drone from './components/Drone';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Overlay from './components/Overlay';
 import ErrorBoundary from './components/ErrorBoundary';
+import { parseHash, useHashView } from './components/useHashView';
+
+// Three.js, React Three Fiber, drei y el modelo viven en este fragmento
+// diferido: las vistas que no son Inicio no los descargan.
+const loadDroneStage = () => import('./components/DroneStage');
+
+// Si la visita empieza en Inicio, el fragmento se pide ya, en paralelo al
+// primer render (import() reutiliza la misma petición después).
+if (parseHash(window.location.hash).route.view === 'home') loadDroneStage();
+
+const DroneStage = lazy(loadDroneStage);
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() =>
@@ -26,6 +35,14 @@ function useReducedMotion() {
 
 export default function App() {
   const reducedMotion = useReducedMotion();
+  const { view, route, goTo } = useHashView();
+  const showDrone = view === 'home';
+
+  // La escena se solicita la primera vez que Inicio está visible y no se
+  // desmonta después (conserva el estado y no vuelve a descargarse).
+  const [droneRequested, setDroneRequested] = useState(showDrone);
+
+  if (showDrone && !droneRequested) setDroneRequested(true);
 
   useEffect(() => {
     const elements = [
@@ -60,66 +77,34 @@ export default function App() {
 
   return (
     <>
-      {/* El fondo 3D permanece fijo y no intercepta el scroll. */}
-      <div
-        className="canvas-shell"
-        aria-hidden="true"
-        style={{
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      >
+      {/* Escena 3D del dron, diferida (Fase 11): se descarga la primera vez
+          que se muestra Inicio y después permanece montada. Si su carga
+          falla, el sitio sigue funcionando sin el dron. */}
+      {droneRequested && (
         <ErrorBoundary fallback={null}>
-          <Canvas
-            frameloop="always"
-            camera={{
-              position: [0, 0, 8],
-              fov: 38,
-            }}
-            dpr={[1, 1.5]}
-            gl={{
-              antialias: true,
-              alpha: true,
-            }}
-            resize={{
-              scroll: false,
-              debounce: {
-                resize: 0,
-                scroll: 0,
-              },
-            }}
-            fallback={null}
-          >
-            <ambientLight intensity={1.5} />
-
-            <directionalLight
-              position={[4, 6, 5]}
-              intensity={3}
+          <Suspense fallback={null}>
+            <DroneStage
+              showDrone={showDrone}
+              reducedMotion={reducedMotion}
             />
-
-            <directionalLight
-              position={[-5, 2, -2]}
-              color="#a6cdfa"
-              intensity={2}
-            />
-
-            <ErrorBoundary fallback={null}>
-              <Suspense fallback={null}>
-                <Drone reducedMotion={reducedMotion} />
-              </Suspense>
-            </ErrorBoundary>
-          </Canvas>
+          </Suspense>
         </ErrorBoundary>
-      </div>
+      )}
 
-      {/* El contenido se desplaza independientemente del Canvas. */}
+      {/* El contenido se desplaza independientemente del Canvas.
+          Sin z-index propio, para no crear un contexto de apilamiento
+          que dejaría la barra por debajo del dron. */}
       <div
         style={{
           position: 'relative',
-          zIndex: 1,
         }}
       >
-        <Overlay reducedMotion={reducedMotion} />
+        <Overlay
+          view={view}
+          route={route}
+          goTo={goTo}
+          reducedMotion={reducedMotion}
+        />
       </div>
     </>
   );

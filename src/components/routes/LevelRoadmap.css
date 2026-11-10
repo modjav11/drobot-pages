@@ -1,0 +1,349 @@
+/* ==========================================================
+   Ruta de insignias de Rutas de estudio (#/rutas-estudio).
+   Trasladada desde comunidad/BadgeRoadmap.css (que se conserva sin uso):
+   mismo trazado, insignias y animación. Novedad: cada insignia es un
+   enlace a la ruta de su nivel.
+   ========================================================== */
+.lr-route {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Pista SVG: top/height los fija el JS sobre la franja de insignias. */
+.lr-route-track {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lr-route-base,
+.lr-route-lit {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lr-route-base {
+  stroke: #b9cfe6;
+  stroke-dasharray: 2 9;
+}
+
+.lr-route-lit {
+  stroke: var(--blue);
+  filter: drop-shadow(0 0 6px rgba(38, 118, 201, 0.5));
+}
+
+/* Cuatro columnas sin separación: sus centros coinciden con el trazado. */
+.lr-route-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto 220px auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lr-stop {
+  grid-row: 1 / 4;
+  display: grid;
+  grid-template-rows: subgrid;
+}
+
+.lr-stop-band {
+  grid-row: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.lr-stop.is-down .lr-stop-band {
+  align-items: flex-end;
+}
+
+.lr-stop.is-up .lr-stop-band {
+  align-items: flex-start;
+}
+
+.lr-stop-body {
+  padding: 0 clamp(0.75rem, 1.5vw, 1.25rem);
+  text-align: center;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Explicaciones alternadas: encima o debajo de su insignia. */
+.lr-stop.is-down .lr-stop-body {
+  grid-row: 3;
+  padding-top: 1.75rem;
+}
+
+.lr-stop.is-up .lr-stop-body {
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 1.75rem;
+}
+
+.lr-stop-kicker {
+  margin: 0 0 0.4rem;
+  color: var(--blue-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.lr-stop-body h3 {
+  margin: 0 0 0.6rem;
+  color: var(--deep);
+  font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lr-stop-text {
+  margin: 0 auto;
+  max-width: 30ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.lr-stop-media {
+  max-width: 240px;
+  margin: 1rem auto 0;
+  aspect-ratio: 16 / 10;
+}
+
+/* ---------- Insignia (CSS + icono; sin logotipos de terceros) ---------- */
+.lr-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  padding: 6px;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #c9dcf0, #dceaf8, #c9dcf0);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease,
+    filter 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.lr-badge::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px dashed #a9bfd6;
+  border-radius: 50%;
+}
+
+.lr-badge-core {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #2f84d8 0%, var(--deep) 70%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+
+.lr-badge-core svg {
+  width: 40%;
+  height: 40%;
+}
+
+.lr-badge-number {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--soft);
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--deep);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lr-stop.is-reached .lr-badge {
+  background: conic-gradient(from 210deg, var(--blue), #8ec5ff, var(--blue));
+  box-shadow:
+    0 0 0 8px rgba(38, 118, 201, 0.12),
+    0 18px 30px -14px rgba(18, 59, 104, 0.6);
+}
+
+/* Solo con animación activa: los hitos aún no alcanzados esperan atenuados.
+   Sin JS o con movimiento reducido todo es visible. */
+.lr-route-list.is-animated .lr-stop:not(.is-reached) .lr-badge {
+  opacity: 0.45;
+  filter: grayscale(1);
+  transform: scale(0.86);
+}
+
+.lr-route-list.is-animated .lr-stop:not(.is-reached) .lr-stop-body {
+  opacity: 0.3;
+  transform: translateY(12px);
+}
+
+/* ---------- Ruta vertical (pantallas estrechas) ---------- */
+@media (max-width: 899px) {
+  .lr-route-track {
+    display: none;
+  }
+
+  .lr-route-list {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 2.75rem;
+  }
+
+  /* Línea lateral: base y tramo iluminado según el progreso. */
+  .lr-route-list::before,
+  .lr-route-list::after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    bottom: 40px;
+    left: 38px;
+    width: 3px;
+    border-radius: 3px;
+  }
+
+  .lr-route-list::before {
+    background: #c9dcf0;
+  }
+
+  .lr-route-list::after {
+    background: var(--blue);
+    box-shadow: 0 0 10px rgba(38, 118, 201, 0.45);
+    transform: scaleY(var(--route-progress, 1));
+    transform-origin: top;
+  }
+
+  .lr-stop {
+    grid-row: auto;
+    grid-template-columns: 80px minmax(0, 1fr);
+    grid-template-rows: none;
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+
+  .lr-stop.is-down .lr-stop-band,
+  .lr-stop.is-up .lr-stop-band {
+    grid-row: auto;
+    position: relative;
+    z-index: 1;
+    align-items: flex-start;
+  }
+
+  .lr-stop.is-down .lr-stop-body,
+  .lr-stop.is-up .lr-stop-body {
+    grid-row: auto;
+    align-self: start;
+    padding: 0.4rem 0 0;
+    text-align: left;
+  }
+
+  .lr-stop-text {
+    margin: 0;
+  }
+
+  .lr-stop-media {
+    max-width: none;
+    margin: 1rem 0 0;
+  }
+
+  .lr-badge {
+    width: 80px;
+    height: 80px;
+    padding: 5px;
+  }
+
+  .lr-badge::before {
+    inset: -7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-badge,
+  .lr-stop-body {
+    transition: none;
+  }
+}
+
+/* ---------- Insignias interactivas (enlace a la ruta de cada nivel) ---------- */
+.lr-badge-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.lr-badge-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 14px;
+  border-radius: 50%;
+}
+
+/* Misma especificidad que el estado atenuado y declarado después: el
+   hover y el foco iluminan también los hitos aún no alcanzados. */
+.lr-route-list .lr-stop:not(.x) .lr-badge-link:hover .lr-badge,
+.lr-route-list .lr-stop:not(.x) .lr-badge-link:focus-visible .lr-badge {
+  transform: scale(1.07);
+  opacity: 1;
+  filter: none;
+  box-shadow:
+    0 0 0 10px rgba(38, 118, 201, 0.16),
+    0 20px 34px -14px rgba(18, 59, 104, 0.65);
+}
+
+.lr-stop-status {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px dashed #a9bfd6;
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lr-stop-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  color: var(--blue-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.lr-stop-more svg {
+  transition: transform 0.2s ease;
+}
+
+.lr-stop-more:hover svg,
+.lr-stop:has(.lr-badge-link:hover) .lr-stop-more svg {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-stop-more svg {
+    transition: none;
+  }
+
+  .lr-badge-link:hover .lr-badge,
+  .lr-badge-link:focus-visible .lr-badge {
+    transform: none;
+  }
+}

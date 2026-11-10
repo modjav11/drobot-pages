@@ -1,0 +1,680 @@
+/* ==========================================================
+   Vista Cursos (#/cursos)
+   ========================================================== */
+.courses-view {
+  position: relative;
+  margin: var(--frame);
+  overflow-x: clip;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Superficies de marca (portadas pendientes) ---------- */
+.course-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.course-surface {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.55);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--surface);
+}
+
+.course-surface.tone-deep {
+  --surface: radial-gradient(circle at 75% 20%, #2f84d8 0%, var(--deep) 62%);
+}
+
+.course-surface.tone-blue {
+  --surface: linear-gradient(135deg, #3a8ee0 0%, var(--blue) 45%, #1b5596 100%);
+}
+
+.course-surface.tone-sky {
+  --surface: linear-gradient(150deg, var(--soft) 0%, #a9cbef 100%);
+  color: rgba(18, 59, 104, 0.45);
+}
+
+.course-surface.tone-ink {
+  --surface: radial-gradient(circle at 20% 80%, #1f5a99 0%, var(--ink) 65%);
+}
+
+.course-surface-icon {
+  width: 38%;
+  height: 38%;
+  max-width: 120px;
+  max-height: 120px;
+}
+
+.course-surface-code {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- Etiquetas de estado (tonos de data/cursos.js) ---------- */
+.course-status {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.course-status.tone-new {
+  background: var(--white);
+  color: var(--deep);
+}
+
+.course-status.tone-available {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.course-status.tone-soon {
+  border-color: #8ec5ff;
+  background: var(--deep);
+  color: #cfe5ff;
+}
+
+.course-status.tone-draft {
+  background: var(--soft);
+  color: var(--deep);
+}
+
+.course-status.tone-pending {
+  border: 1px dashed rgba(18, 59, 104, 0.45);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--deep);
+}
+
+/* ---------- Portada y destacados (panel azul profundo) ---------- */
+.cs-stage {
+  padding:
+    calc(var(--nav-height) + clamp(2.5rem, 6vw, 5rem))
+    max(5vw, 1.25rem)
+    clamp(3rem, 6vw, 5rem);
+  border-radius: var(--radius);
+  color: var(--white);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(circle at 82% 18%, rgba(38, 118, 201, 0.6), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(38, 118, 201, 0.25), transparent 40%),
+    linear-gradient(165deg, var(--deep) 0%, #0b2440 100%);
+}
+
+.cs-hero,
+.cf-featured {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.cs-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.courses-view .cs-eyebrow,
+.courses-view .cf-eyebrow {
+  color: var(--soft);
+}
+
+.cs-hero h1 {
+  max-width: 14ch;
+  margin: 0.75rem 0 1.5rem;
+  color: var(--white);
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.cs-hero-text {
+  max-width: 46ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.cs-hero-note {
+  display: inline-block;
+  margin: 1.5rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Abanico de portadas. */
+.cs-hero-covers {
+  position: relative;
+  height: clamp(260px, 30vw, 380px);
+}
+
+.cs-hero-cover {
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.7);
+}
+
+.cs-hero-cover:nth-child(1) {
+  top: 0;
+  left: 0;
+  transform: rotate(-6deg);
+}
+
+.cs-hero-cover:nth-child(2) {
+  top: 18%;
+  right: 0;
+  transform: rotate(5deg);
+}
+
+.cs-hero-cover:nth-child(3) {
+  bottom: 0;
+  left: 18%;
+  z-index: 1;
+  transform: rotate(-1deg);
+}
+
+/* Carrusel */
+.cf-featured {
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.cf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.cf-featured h2 {
+  margin: 0.5rem 0 0;
+  color: var(--white);
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.cf-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cf-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cf-arrow:hover:not(:disabled) {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cf-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cf-count {
+  min-width: 4.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cf-count small {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85rem;
+}
+
+.cf-viewport {
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 22px;
+}
+
+.cf-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.cf-viewport:focus-visible,
+.courses-view .cf-arrow:focus-visible,
+.cf-dots button:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.cf-slide {
+  flex: 0 0 min(100%, 1080px);
+  scroll-snap-align: start;
+}
+
+.cf-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  height: 100%;
+  min-height: 340px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cf-card-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.cf-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cf-card-code {
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.cf-card h3 {
+  margin: 1.25rem 0 0.75rem;
+  color: var(--white);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cf-card-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+
+.cf-card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.cf-card-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cf-card-media {
+  min-height: 240px;
+}
+
+.cf-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.cf-dots button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cf-dots button::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.cf-dots button.is-active::before {
+  width: 28px;
+  background: var(--white);
+}
+
+/* ---------- Catálogo ---------- */
+.cs-catalog {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 6rem) max(4vw, 0.5rem) clamp(4rem, 8vw, 7rem);
+}
+
+.cs-catalog-head {
+  max-width: 720px;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.cs-catalog h2 {
+  margin: 0.5rem 0 1rem;
+  color: var(--deep);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  letter-spacing: -0.02em;
+}
+
+.cs-catalog-intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Variación visual: en pantallas amplias la primera tarjeta ocupa dos
+   columnas (misma altura de portada, la cuadrícula no salta). */
+@media (min-width: 1200px) {
+  .cs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cs-grid > li:nth-child(6n + 1) {
+    grid-column: span 2;
+  }
+}
+
+/* ---------- Tarjeta del catálogo ---------- */
+.course-card {
+  height: 100%;
+}
+
+.course-card-trigger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(18, 59, 104, 0.06);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.course-card-media {
+  position: relative;
+  display: block;
+  height: clamp(190px, 17vw, 230px);
+  overflow: hidden;
+}
+
+.course-card-media .course-cover {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.course-card-status {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+}
+
+.course-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.course-card-code {
+  color: var(--blue-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.course-card-title {
+  color: var(--deep);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: color 0.3s ease;
+}
+
+.course-card-text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.course-card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 0.4rem;
+  color: var(--deep);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Capa de información adicional: cubre la tarjeta sin cambiar su tamaño. */
+.course-card-more {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  color: var(--white);
+  background:
+    linear-gradient(180deg, rgba(18, 59, 104, 0.15) 0%, rgba(11, 36, 64, 0.94) 52%);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.course-card-more-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.course-card-more-text {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.course-card-more-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-weight: 600;
+}
+
+.course-card-more-facts small {
+  display: block;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.course-card-more-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-weight: 700;
+}
+
+/* Hover solo en dispositivos con puntero fino (sin hover pegajoso táctil). */
+@media (hover: hover) and (pointer: fine) {
+  .course-card-trigger:hover {
+    transform: translateY(-6px);
+    border-color: rgba(38, 118, 201, 0.35);
+    box-shadow: 0 28px 44px -26px rgba(18, 59, 104, 0.55);
+  }
+
+  .course-card-trigger:hover .course-cover {
+    transform: scale(1.07);
+  }
+
+  .course-card-trigger:hover .course-card-title {
+    color: var(--blue);
+  }
+
+  .course-card-trigger:hover .course-card-more {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Toque, Enter o Espacio: la misma capa, fija hasta volver a pulsar. */
+.course-card.is-open .course-card-trigger {
+  transform: translateY(-6px);
+  border-color: var(--blue);
+  box-shadow: 0 28px 44px -26px rgba(18, 59, 104, 0.55);
+}
+
+.course-card.is-open .course-cover {
+  transform: scale(1.07);
+}
+
+.course-card.is-open .course-card-more {
+  opacity: 1;
+  transform: none;
+}
+
+.course-card-trigger:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1023px) {
+  .cs-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-hero-covers {
+    max-width: 560px;
+    width: 100%;
+    height: clamp(220px, 50vw, 320px);
+  }
+}
+
+@media (max-width: 767px) {
+  .cf-card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .cf-card-media {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .cf-head {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-card-trigger,
+  .course-card-media .course-cover,
+  .course-card-title,
+  .course-card-more,
+  .cf-arrow,
+  .cf-dots button::before {
+    transition: none;
+  }
+
+  .course-card-trigger:hover,
+  .course-card.is-open .course-card-trigger,
+  .course-card-trigger:hover .course-cover,
+  .course-card.is-open .course-cover {
+    transform: none;
+  }
+
+  .course-card-more {
+    transform: none;
+  }
+}

@@ -1,0 +1,116 @@
+/* ==========================================================
+   Vista Proyectos (#/proyectos)
+   Mismo panel azul profundo que tenía «Casos de Éxito» en Comunidad.
+   ========================================================== */
+.projects-view {
+  --focus: #8ec5ff;
+
+  position: relative;
+  min-height: calc(100vh - 2 * var(--frame));
+  min-height: calc(100dvh - 2 * var(--frame));
+  margin: var(--frame);
+  padding:
+    calc(var(--nav-height) + clamp(2rem, 5vw, 4rem))
+    max(5vw, 1.25rem)
+    clamp(4rem, 8vw, 7rem);
+  overflow-x: clip;
+  border-radius: var(--radius);
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(38, 118, 201, 0.35), transparent 50%),
+    linear-gradient(180deg, var(--deep) 0%, #0d2c4f 100%);
+}
+
+.pj-head,
+.projects-view .pg-stage {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.pj-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-bottom: 1.25rem;
+  color: #c9dbef;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.pj-back:hover {
+  color: var(--white);
+}
+
+.pj-back:focus-visible {
+  outline-color: var(--white);
+}
+
+.pj-head-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  column-gap: 1.5rem;
+}
+
+.pj-head-grid > :first-child {
+  grid-column: 1 / 8;
+}
+
+.pj-head-copy {
+  grid-column: 8 / 13;
+}
+
+.projects-view .pj-eyebrow {
+  color: #8ec5ff;
+}
+
+.projects-view h1 {
+  margin: 0.75rem 0 0;
+  color: var(--white);
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.pj-intro {
+  margin: 0;
+  color: #c9dbef;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.pj-note {
+  display: inline-block;
+  margin: 1rem 0 0;
+  padding: 0.55rem 0.85rem;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Marca «Texto provisional» (solo desarrollo) sobre fondo oscuro. */
+.projects-view .cm-provisional {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 1023px) {
+  .pj-head-grid > :first-child,
+  .pj-head-copy {
+    grid-column: 1 / -1;
+  }
+
+  .pj-head-copy {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-back {
+    transition: none;
+  }
+}

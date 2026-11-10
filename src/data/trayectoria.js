@@ -1,3 +1,5 @@
+// image: fotografía real del proyecto (ruta en public/); alt: su descripción.
+// Sin fotografía (null), la tarjeta se muestra sola.
 export const trayectoria = [
   {
     number: '01',
@@ -10,6 +12,8 @@ export const trayectoria = [
       'Vinculación con instituciones académicas.',
     ],
     icon: 'research',
+    image: null,
+    alt: '',
   },
   {
     number: '02',
@@ -23,6 +27,8 @@ export const trayectoria = [
       'Proyectos de soberanía nacional.',
     ],
     icon: 'environment',
+    image: null,
+    alt: '',
   },
   {
     number: '03',
@@ -36,6 +42,8 @@ export const trayectoria = [
       'Frequenzy Music Festival.',
     ],
     icon: 'film',
+    image: null,
+    alt: '',
   },
   {
     number: '04',
@@ -49,6 +57,8 @@ export const trayectoria = [
       'Delimitación de terrenos y derechos de vía.',
     ],
     icon: 'industry',
+    image: null,
+    alt: '',
   },
   {
     number: '05',
@@ -62,6 +72,8 @@ export const trayectoria = [
       'Nubes de puntos y procesamiento en Pix4Dmapper.',
     ],
     icon: 'territory',
+    image: null,
+    alt: '',
   },
   {
     number: '06',
@@ -75,5 +87,7 @@ export const trayectoria = [
       'Algoritmos para monitoreo, conteo y análisis.',
     ],
     icon: 'software',
+    image: null,
+    alt: '',
   },
 ];

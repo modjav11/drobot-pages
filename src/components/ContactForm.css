@@ -1,0 +1,419 @@
+/* ==========================================================
+   Formulario de contacto (sin integración de envío)
+   ========================================================== */
+.cf {
+  /* Rojo de error: único color fuera de la paleta, reservado a errores
+     y siempre acompañado de icono y texto. */
+  --cf-error: #b42318;
+  --cf-border: rgba(18, 59, 104, 0.2);
+
+  display: grid;
+  gap: 1.4rem;
+}
+
+.cf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cf-required-note {
+  margin: 0 0 -0.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cf-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
+}
+
+@container (min-width: 520px) {
+  .cf-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.cf-field {
+  min-width: 0;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.cf-label {
+  color: var(--deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cf-req {
+  color: var(--blue-text);
+}
+
+.cf-opt {
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* ---------- Campos ---------- */
+.cf-input {
+  width: 100%;
+  min-height: 54px;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--cf-border);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  /* 16 px evita el zoom automático en iOS. */
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  outline: 2px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cf-input::placeholder {
+  color: #6b7d91;
+  opacity: 1;
+}
+
+.cf-input:hover {
+  border-color: rgba(18, 59, 104, 0.4);
+}
+
+.cf-input:focus-visible,
+.cf-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(38, 118, 201, 0.25);
+  outline-color: transparent;
+}
+
+.cf-input[aria-invalid="true"] {
+  border-color: var(--cf-error);
+}
+
+.cf-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.18);
+}
+
+.cf-textarea {
+  min-height: 168px;
+  resize: vertical;
+}
+
+.cf-select {
+  position: relative;
+}
+
+.cf-select select {
+  padding-right: 3rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Opción inicial en gris, como un marcador. */
+.cf-select select:has(option[value=""]:checked) {
+  color: #6b7d91;
+}
+
+.cf-select option {
+  color: var(--ink);
+}
+
+.cf-select-icon {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  color: var(--deep);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cf-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--cf-error);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.cf-error svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* ---------- Archivo adjunto ---------- */
+.cf-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.cf-drop {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 72px;
+  padding: 0.9rem 1.1rem;
+  border: 1px dashed rgba(18, 59, 104, 0.32);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cf-drop:hover,
+.cf-drop.is-dragging {
+  border-color: var(--blue);
+  background: var(--ice);
+}
+
+.cf-file-input:focus-visible + .cf-drop {
+  border-style: solid;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(38, 118, 201, 0.25);
+  outline: 2px solid transparent;
+}
+
+.cf-drop.is-invalid {
+  border-color: var(--cf-error);
+}
+
+.cf-drop-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--deep);
+}
+
+.cf-drop-text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.cf-drop-text strong {
+  color: var(--deep);
+  font-size: 0.975rem;
+  font-weight: 700;
+}
+
+.cf-drop-text span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cf-file {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.55rem 0.55rem 0.55rem 1rem;
+  border: 1px solid var(--soft);
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--deep);
+}
+
+.cf-file-icon {
+  flex-shrink: 0;
+}
+
+.cf-file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cf-file-size {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cf-file-remove {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--deep);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cf-file-remove:hover {
+  background: var(--deep);
+  color: var(--white);
+}
+
+/* ---------- Acciones y estados ---------- */
+.cf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.cf-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 56px;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 100px;
+  background: var(--blue);
+  color: var(--white);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cf-submit:hover {
+  background: var(--deep);
+}
+
+.cf-submit svg {
+  transition: transform 0.2s ease;
+}
+
+.cf-submit:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.cf-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--cf-error);
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.cf-status-region:empty {
+  display: none;
+}
+
+/* Aviso informativo: no es una confirmación de envío. */
+.cf-status {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(38, 118, 201, 0.35);
+  border-left: 4px solid var(--blue);
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--deep);
+}
+
+.cf-status:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.cf-status:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.cf-status-icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--blue-text);
+}
+
+.cf-status p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.cf-status .cf-status-title {
+  margin-bottom: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cf-note {
+  display: flex;
+  gap: 0.55rem;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.cf-note svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--blue-text);
+}
+
+.cf-note a {
+  color: var(--blue-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .cf-submit {
+    width: 100%;
+  }
+
+  .cf-file-size {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-input,
+  .cf-drop,
+  .cf-file-remove,
+  .cf-submit,
+  .cf-submit svg {
+    transition: none;
+  }
+
+  .cf-submit:hover svg {
+    transform: none;
+  }
+}

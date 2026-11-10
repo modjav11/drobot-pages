@@ -6,17 +6,39 @@ import {
   Facebook,
 } from 'lucide-react';
 
-import Trayectoria from './Trayectoria';
+import SiteHeader from './SiteHeader';
+import Servicios from './Servicios';
+import Perspectiva from './Perspectiva';
+import Comunidad from './Comunidad';
+import Contacto from './Contacto';
 import ServicesCarousel from './ServicesCarousel';
+import InstagramGallery from './InstagramGallery';
+import KitsRobotica from './KitsRobotica';
+import KitDetail from './kits/KitDetail';
+import Cursos from './Cursos';
+import RutasEstudio from './RutasEstudio';
+import Proyectos from './Proyectos';
+import StudyLevelDetail from './routes/StudyLevelDetail';
+import { hrefFor, routePath } from './useHashView';
 import { content } from '../data/content';
+import { studyLevels } from '../data/rutasEstudio';
+import { findKit } from '../data/kitsRobotica';
 
 export default function Overlay({
   scrollElement,
   onMeasure,
   reducedMotion = false,
+  view = 'home',
+  route = { view: 'home' },
+  goTo,
 }) {
   const root = useRef(null);
-  const [showTrayectoria, setShowTrayectoria] = useState(false);
+
+  // Contacto se monta la primera vez que se visita y después permanece
+  // montada (oculta) para conservar lo que la persona haya escrito.
+  const [contactVisited, setContactVisited] = useState(view === 'contacto');
+
+  if (view === 'contacto' && !contactVisited) setContactVisited(true);
 
   useLayoutEffect(() => {
     if (!onMeasure || !scrollElement || !root.current) return;
@@ -41,6 +63,20 @@ export default function Overlay({
   }, [scrollElement, onMeasure]);
 
   function navigate(event, id) {
+    // «Contacto» es una vista propia (#/contacto), no una sección de Inicio.
+    if (id === 'contacto') {
+      event.preventDefault();
+      goTo('contacto');
+      return;
+    }
+
+    // Desde otra vista se vuelve a Inicio y se muestra la sección pedida.
+    if (view !== 'home') {
+      event.preventDefault();
+      goTo('home', id);
+      return;
+    }
+
     const section = root.current?.querySelector(`#${id}`);
 
     if (!section) return;
@@ -71,239 +107,289 @@ export default function Overlay({
     section.focus({ preventScroll: true });
   }
 
+  // Abre una vista de la SPA: 'productos', 'rutas-estudio/secundaria'…
+  function openView(event, path) {
+    event.preventDefault();
+    goTo(path);
+  }
+
+  const level = studyLevels.find(item => item.slug === route.level);
+  const kit = route.product ? findKit(route.product) : null;
+
   return (
-    <main className="overlay" ref={root}>
-      <section
-        id="inicio"
-        className="section hero"
-        tabIndex={-1}
+    <>
+      <SiteHeader
+        view={view}
+        routeKey={routePath(route)}
+        onNavigate={navigate}
+        onOpenView={openView}
+      />
+
+      {/* Inicio permanece montado para conservar su estado. */}
+      <main
+        className="overlay"
+        ref={root}
+        hidden={view !== 'home'}
       >
-        <header className="header">
-          <a
-            className="brand"
-            href="#inicio"
-            onClick={event => navigate(event, 'inicio')}
-            aria-label="Drobot, inicio"
-          >
-            <img
-              className="brand-logo"
-              src="/drobot-logo.PNG"
-              alt="Drobot — soluciones en ingeniería y tecnologías"
-            />
-          </a>
-
-          <nav aria-label="Principal">
-            <button
-              type="button"
-              className="journey-nav-button"
-              aria-haspopup="dialog"
-              onClick={() => setShowTrayectoria(true)}
-            >
-              Nosotros
-            </button>
-
-            <a
-              href="#servicios"
-              onClick={event => navigate(event, 'servicios')}
-            >
-              Servicios
-            </a>
-
-            <a
-              href="#contacto"
-              onClick={event => navigate(event, 'contacto')}
-            >
-              Contacto
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </nav>
-        </header>
-
-        <div className="copy">
-          <p className="eyebrow">
-            DRONES · TECNOLOGÍA · PERSPECTIVA
-          </p>
-
-          <h1>{content.hero.title}</h1>
-
-          <p className="lead">
-            {content.hero.subtitle}
-          </p>
-
-          <a
-            className="button"
-            href="#contacto"
-            onClick={event => navigate(event, 'contacto')}
-          >
-            Hablemos de tu proyecto
-            <ArrowUpRight size={20} aria-hidden="true" />
-          </a>
-        </div>
-
-        <div
-          id="drone-anchor"
-          className="hero-drone-space"
-          aria-hidden="true"
-        />
-
-        <a
-          className="scroll-hint"
-          href="#acerca"
-          onClick={event => navigate(event, 'acerca')}
+        <section
+          id="inicio"
+          className="section hero"
+          tabIndex={-1}
         >
-          <ArrowDown size={18} aria-hidden="true" />
-          Explora Drobot
-        </a>
+          <div className="copy">
+            <p className="eyebrow">
+              DRONES · TECNOLOGÍA · PERSPECTIVA
+            </p>
 
-        <span className="section-number">
-          01 / 04
-        </span>
-      </section>
+            <h1>{content.hero.title}</h1>
 
-      <section
-        id="acerca"
-        className="section about"
-        tabIndex={-1}
-      >
-        <div className="copy">
-          <p className="eyebrow">
-            02 / ACERCA DE DROBOT
-          </p>
+            <p className="lead">
+              {content.hero.subtitle}
+            </p>
 
-          <h2>{content.about.title}</h2>
+            <a
+              className="button"
+              href="#/contacto"
+              onClick={event => openView(event, 'contacto')}
+            >
+              Hablemos de tu proyecto
+              <ArrowUpRight size={20} aria-hidden="true" />
+            </a>
+          </div>
 
-          <p className="lead">
-            {content.about.description}
-          </p>
+          <div
+            id="drone-anchor"
+            className="hero-drone-space"
+            aria-hidden="true"
+          />
 
-          <button
-            type="button"
-            className="text-link journey-open-link"
-            aria-haspopup="dialog"
-            onClick={() => setShowTrayectoria(true)}
+          <a
+            className="scroll-hint"
+            href="#acerca"
+            onClick={event => navigate(event, 'acerca')}
           >
-            Conoce nuestra trayectoria
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </button>
+            <ArrowDown size={18} aria-hidden="true" />
+            Explora Drobot
+          </a>
+
+          <span className="section-number">
+            01 / 04
+          </span>
+        </section>
+
+        <section
+          id="acerca"
+          className="section about"
+          tabIndex={-1}
+        >
+          <div className="copy">
+            <p className="eyebrow">
+              02 / NOSOTROS
+            </p>
+
+            <h2>{content.about.title}</h2>
+
+            <p className="lead">
+              {content.about.description}
+            </p>
+
+            <div>
+              <a
+                className="text-link"
+                href="#servicios"
+                onClick={event => navigate(event, 'servicios')}
+              >
+                Descubre lo que hacemos
+                <ArrowDown size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div
+            id="drone-anchor-about"
+            className="about-drone-space"
+            aria-hidden="true"
+          />
+        </section>
+
+        <Perspectiva onOpenView={openView} />
+
+        <section
+          id="servicios"
+          className="section services"
+          tabIndex={-1}
+        >
+          <p className="eyebrow">
+            03 / NUESTROS PRODUCTOS
+          </p>
+
+          <h2>
+            Posibilidades
+            <br />
+            sin límites.
+          </h2>
+
+          <ServicesCarousel reducedMotion={reducedMotion} />
 
           <div>
             <a
               className="text-link"
-              href="#servicios"
-              onClick={event => navigate(event, 'servicios')}
+              href={hrefFor('productos')}
+              onClick={event => openView(event, 'productos')}
             >
-              Descubre lo que hacemos
-              <ArrowDown size={18} aria-hidden="true" />
+              Ver la galería de productos
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </section>
 
-        <div
-          id="drone-anchor-about"
-          className="about-drone-space"
-          aria-hidden="true"
-        />
-      </section>
+        {/* Acceso a la vista Comunidad (#/comunidad). */}
+        <section
+          id="comunidad"
+          className="section community"
+          tabIndex={-1}
+          aria-labelledby="comunidad-title"
+        >
+          <p className="eyebrow">COMUNIDAD</p>
 
-      <section
-        id="servicios"
-        className="section services"
-        tabIndex={-1}
-      >
-        <p className="eyebrow">
-          03 / NUESTROS SERVICIOS
-        </p>
+          <h2 id="comunidad-title">Comunidad</h2>
 
-        <h2>
-          Posibilidades
-          <br />
-          sin límites.
-        </h2>
-
-        <ServicesCarousel reducedMotion={reducedMotion} />
-      </section>
-
-      <section
-        id="contacto"
-        className="section contact"
-        tabIndex={-1}
-      >
-        <div className="copy">
-          <p className="eyebrow">
-            04 / CONECTEMOS
-          </p>
-
-          <h2>
-            Tu próxima idea.
-            <br />
-            <em>Más alto.</em>
-          </h2>
-
-          <p className="lead">
-            Cuéntanos qué tienes en mente.
-          </p>
-
-          <div className="socials">
+          <div>
             <a
-              href={content.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
+              className="text-link"
+              href="#/comunidad"
+              onClick={event => openView(event, 'comunidad')}
             >
-              <Instagram aria-hidden="true" />
-              Instagram
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-
-            <a
-              href={content.socials.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Facebook aria-hidden="true" />
-              Facebook
-              <ArrowUpRight size={16} aria-hidden="true" />
+              Conoce Comunidad Drobot
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </section>
 
-        <div
-          id="drone-anchor-contact"
-          className="contact-drone-space"
-          aria-hidden="true"
-        />
+        {/* «Drobot en movimiento.»: galería de Instagram (Fase 10), justo
+            antes de «Conectemos», que no cambia. */}
+        <InstagramGallery />
 
-        <footer>
-          <a
-            className="brand"
-            href="#inicio"
-            onClick={event => navigate(event, 'inicio')}
-            aria-label="Drobot, inicio"
-          >
-            <img
-              className="brand-logo"
-              src="/drobot-logo.PNG"
-              alt="Drobot — soluciones en ingeniería y tecnologías"
-            />
-          </a>
+        {/* Apartado «Conectemos» de Inicio. Solo cambia su identificador
+            (antes «contacto») para no confundirse con la vista #/contacto. */}
+        <section
+          id="conectemos"
+          className="section contact"
+          tabIndex={-1}
+        >
+          <div className="copy">
+            <p className="eyebrow">
+              04 / CONECTEMOS
+            </p>
 
-          <p>
-            © {new Date().getFullYear()} Drobot.
-          </p>
+            <h2>
+              Tu próxima idea.
+              <br />
+              <em>Más alto.</em>
+            </h2>
 
-          <a
-            href="#inicio"
-            onClick={event => navigate(event, 'inicio')}
-          >
-            Volver arriba ↑
-          </a>
-        </footer>
-      </section>
+            <p className="lead">
+              Cuéntanos qué tienes en mente.
+            </p>
 
-      {showTrayectoria && (
-        <Trayectoria
-          onClose={() => setShowTrayectoria(false)}
+            <div className="socials">
+              <a
+                href={content.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Instagram aria-hidden="true" />
+                Instagram
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+
+              <a
+                href={content.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Facebook aria-hidden="true" />
+                Facebook
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div
+            id="drone-anchor-contact"
+            className="contact-drone-space"
+            aria-hidden="true"
+          />
+
+          <footer>
+            <a
+              className="brand"
+              href="#inicio"
+              onClick={event => navigate(event, 'inicio')}
+              aria-label="Drobot, inicio"
+            >
+              <img
+                className="brand-logo"
+                src="/drobot-logo.PNG"
+                alt="Drobot — soluciones en ingeniería y tecnologías"
+              />
+            </a>
+
+            <p>
+              © {new Date().getFullYear()} Drobot.
+            </p>
+
+            <a
+              href="#inicio"
+              onClick={event => navigate(event, 'inicio')}
+            >
+              Volver arriba ↑
+            </a>
+          </footer>
+        </section>
+
+      </main>
+
+      {view === 'productos' && (
+        <Servicios onNavigate={navigate} />
+      )}
+
+      {/* Trayectoria (antigua #/nosotros) ya no es destino de navegación;
+          sus archivos y RoutePlaceholder se conservan sin uso hasta la
+          limpieza final. */}
+      {view === 'kits-robotica' && !kit && (
+        <KitsRobotica onOpenView={openView} />
+      )}
+
+      {/* La clave reinicia la ficha (foco, imagen y variante) por kit. */}
+      {view === 'kits-robotica' && kit && (
+        <KitDetail key={kit.id} kit={kit} onOpenView={openView} />
+      )}
+
+      {view === 'cursos' && <Cursos />}
+
+      {view === 'rutas-estudio' && !level && (
+        <RutasEstudio onOpenView={openView} />
+      )}
+
+      {/* La clave reinicia la vista (foco y selección) al cambiar de nivel. */}
+      {view === 'rutas-estudio' && level && (
+        <StudyLevelDetail
+          key={level.id}
+          level={level}
+          onOpenView={openView}
         />
       )}
-    </main>
+
+      {view === 'comunidad' && (
+        <Comunidad onNavigate={navigate} />
+      )}
+
+      {view === 'proyectos' && <Proyectos onOpenView={openView} />}
+
+      {contactVisited && (
+        <Contacto active={view === 'contacto'} />
+      )}
+    </>
   );
 }

@@ -46,5 +46,47 @@ export const content = {
     "alt": ""
   }
 ],
+  // PROPUESTA pendiente de aprobación (sección narrativa de Inicio). Todo el
+  // texto procede de contenido ya publicado: lema del logo, Servicios y
+  // Trayectoria. No añade clientes, proyectos ni capacidades nuevas.
+  perspective: {
+    eyebrow: 'DROBOT / PERSPECTIVA',
+    title: 'Tecnología que transforma perspectivas.',
+    description: 'Soluciones en ingeniería y tecnologías: integramos drones, información geoespacial, software e inteligencia artificial para llevar los proyectos más lejos.',
+    blocks: [
+      {
+        title: 'Captura aérea',
+        text: 'Inspección, mapeo y producción audiovisual con drones.',
+        items: ['Inspecciones aéreas y mapeo 3D.', 'Filmación aérea, cobertura de eventos y livestreaming.', 'Monitoreo ambiental.'],
+      },
+      {
+        title: 'Información geoespacial',
+        text: 'Representaciones digitales y actualizadas del territorio.',
+        items: ['Ortomosaicos y modelos digitales de superficie.', 'Nubes de puntos y volumetría.', 'Planimetría, altimetría y levantamientos GNSS.'],
+      },
+      {
+        title: 'Desarrollo tecnológico',
+        text: 'Software, inteligencia artificial, IoT y robótica.',
+        items: ['Plataformas web y bases de datos.', 'Chatbots, agentes de IA y automatización.', 'Diseño mecánico, impresión 3D y formación STEM.'],
+      },
+    ],
+    // Fotografía vertical original (N-01). Sin ella se muestra una superficie de marca.
+    image: null,
+    alt: '',
+  },
+  // Vista Contacto (#/contacto). La fotografía C-01 debe ser original de
+  // Drobot; mientras `image` sea null se muestra una superficie de marca.
+  contact: {
+    eyebrow: 'DROBOT / CONTACTO',
+    title: 'Conectemos',
+    intro: 'Cuéntanos qué tienes en mente. Describe tu proyecto o solicitud y la línea de servicio que te interesa.',
+    media: {
+      id: 'C-01',
+      image: null,
+      alt: '',
+      kicker: 'DRONES · TECNOLOGÍA · PERSPECTIVA',
+      caption: 'Soluciones en ingeniería y tecnologías.',
+    },
+  },
   socials: { instagram: 'https://www.instagram.com/drobot.mx/', facebook: 'https://www.facebook.com/profile.php?id=100094110787548&locale=es_LA' },
 };

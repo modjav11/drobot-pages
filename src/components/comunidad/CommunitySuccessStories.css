@@ -1,0 +1,494 @@
+/* ==========================================================
+   Casos de Éxito: galería cinematográfica
+   ========================================================== */
+.cm-section.cm-cases {
+  --focus: #8ec5ff;
+
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(38, 118, 201, 0.35), transparent 50%),
+    linear-gradient(180deg, var(--deep) 0%, #0d2c4f 100%);
+}
+
+.cm-cases .eyebrow {
+  color: #8ec5ff;
+}
+
+.cm-cases h2 {
+  color: var(--white);
+}
+
+.cm-cases-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  column-gap: 1.5rem;
+}
+
+.cm-cases-head .eyebrow,
+.cm-cases-head h2 {
+  grid-column: 1 / 8;
+}
+
+.cm-cases-head h2 {
+  margin-bottom: 0;
+}
+
+.cm-cases-intro {
+  grid-column: 9 / 13;
+  grid-row: 2;
+  margin: 0;
+  color: #c9dbef;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ---------- Escenario ---------- */
+.cm-stage {
+  position: relative;
+  min-height: clamp(560px, 58vw, 760px);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 6px;
+  background: #0d2c4f;
+  box-shadow: 0 40px 80px -48px rgba(0, 0, 0, 0.7);
+}
+
+.cm-stage-media {
+  position: absolute;
+  inset: 0;
+}
+
+.cm-stage-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.cm-stage-layer.is-current {
+  z-index: 1;
+}
+
+.cm-stage-layer .cm-media {
+  width: 100%;
+  height: 100%;
+}
+
+/* Sin View Transitions: la nueva capa se abre desde la zona de las tarjetas. */
+.cm-stage-layer.is-entering {
+  animation: cm-stage-in 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-case-vt .cm-stage-layer.is-entering {
+  animation: none;
+}
+
+@keyframes cm-stage-in {
+  from {
+    clip-path: inset(58% 4% 6% 48% round 6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+/* Velo para la legibilidad del texto sobre la fotografía. */
+.cm-stage-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(13, 44, 79, 0.92) 0%, rgba(13, 44, 79, 0.5) 42%, rgba(13, 44, 79, 0) 72%),
+    linear-gradient(0deg, rgba(13, 44, 79, 0.85) 0%, rgba(13, 44, 79, 0) 42%);
+  pointer-events: none;
+}
+
+.cm-stage-info {
+  position: absolute;
+  z-index: 3;
+  top: clamp(1.75rem, 4vw, 3.5rem);
+  left: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: min(40%, 500px);
+}
+
+.cm-stage-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  color: #8ec5ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cm-stage-kicker span {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+
+/* El título aparece desde abajo, tras una máscara. */
+.cm-stage-title {
+  margin: 0 0 1rem;
+  overflow: hidden;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.cm-stage-title span {
+  display: block;
+  animation: cm-title-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.cm-stage-person {
+  margin: 0 0 0.75rem;
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.cm-stage-text {
+  margin: 0;
+  color: #c9dbef;
+  line-height: 1.7;
+}
+
+.cm-stage-kicker,
+.cm-stage-person,
+.cm-stage-text {
+  animation: cm-fade-up 0.7s ease 0.5s both;
+}
+
+@keyframes cm-title-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes cm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.cm-stage-progress {
+  position: absolute;
+  z-index: 3;
+  top: clamp(1.75rem, 4vw, 3.5rem);
+  right: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cm-stage-count {
+  font-size: 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.cm-stage-count small {
+  color: #8ec5ff;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.cm-stage-bar {
+  position: relative;
+  width: clamp(80px, 12vw, 180px);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.cm-stage-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #8ec5ff;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Tarjetas ---------- */
+.cm-case-cards {
+  position: absolute;
+  z-index: 3;
+  right: clamp(1.5rem, 3vw, 2.5rem);
+  bottom: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  gap: 10px;
+  width: min(56%, 760px);
+  height: clamp(190px, 17vw, 240px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-case-cards li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition:
+    flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+.cm-case-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background: #0d2c4f;
+  color: var(--white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cm-case-card-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-case-card-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem;
+  background: linear-gradient(0deg, rgba(13, 44, 79, 0.95) 0%, rgba(13, 44, 79, 0.6) 65%, rgba(13, 44, 79, 0) 100%);
+}
+
+.cm-case-card-number {
+  color: #8ec5ff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.cm-case-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Se revelan al ganar protagonismo. */
+.cm-case-card-text,
+.cm-case-card-more {
+  display: none;
+}
+
+.cm-case-card-text {
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  color: #c9dbef;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.cm-case-card-more {
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+  color: #8ec5ff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Etiquetas de desarrollo: el escenario ya identifica la imagen del caso. */
+.cm-case-card .cm-slot-label {
+  display: none;
+}
+
+.cm-stage-layer .cm-slot-label {
+  top: auto;
+  bottom: 14px;
+}
+
+/* Tarjeta activa (la que está en el escenario). */
+.cm-case-card[aria-pressed="true"] {
+  border-color: #8ec5ff;
+  box-shadow: inset 0 0 0 1px #8ec5ff;
+}
+
+.cm-case-card[aria-pressed="true"] .cm-case-card-more {
+  display: inline-flex;
+}
+
+.cm-case-card-more span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cm-case-card:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* Hover (ratón) y foco: la tarjeta crece y las demás ceden protagonismo. */
+@media (hover: hover) and (min-width: 1024px) {
+  .cm-case-cards li:hover,
+  .cm-case-cards li:has(.cm-case-card:focus-visible) {
+    flex-grow: 2.3;
+  }
+
+  .cm-case-cards:hover li:not(:hover) {
+    opacity: 0.62;
+  }
+
+  .cm-case-cards li:hover .cm-case-card-media {
+    transform: scale(1.06);
+  }
+
+  .cm-case-cards li:hover :is(.cm-case-card-text, .cm-case-card-more),
+  .cm-case-card:focus-visible :is(.cm-case-card-text, .cm-case-card-more) {
+    display: -webkit-box;
+    animation: cm-fade-up 0.4s ease both;
+  }
+
+  .cm-case-cards li:hover .cm-case-card-more,
+  .cm-case-card:focus-visible .cm-case-card-more {
+    display: inline-flex;
+  }
+}
+
+/* ---------- View Transitions (expansión tarjeta → escenario) ---------- */
+/* Solo se anima la fotografía: la página no se captura y sigue viva e
+   interactiva (se puede elegir otra tarjeta durante la expansión). */
+:root.cm-case-vt {
+  view-transition-name: none;
+}
+
+:root.cm-case-vt::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(cm-case-morph) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(cm-case-morph),
+::view-transition-new(cm-case-morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Tablet: tarjetas bajo el escenario ---------- */
+@media (max-width: 1023px) {
+  .cm-cases-head .eyebrow,
+  .cm-cases-head h2,
+  .cm-cases-intro {
+    grid-column: 1 / -1;
+  }
+
+  .cm-cases-intro {
+    grid-row: auto;
+    margin-top: 1.25rem;
+  }
+
+  .cm-stage {
+    display: grid;
+    gap: 1.25rem;
+    min-height: 0;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+  }
+
+  .cm-stage-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  .cm-stage-media::after {
+    background: linear-gradient(0deg, rgba(13, 44, 79, 0.6) 0%, rgba(13, 44, 79, 0) 40%);
+  }
+
+  .cm-stage-info,
+  .cm-stage-progress,
+  .cm-case-cards {
+    position: static;
+  }
+
+  .cm-stage-info {
+    max-width: 640px;
+  }
+
+  .cm-stage-title {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+  }
+
+  .cm-stage-progress {
+    justify-content: space-between;
+  }
+
+  .cm-case-cards {
+    width: 100%;
+    height: 180px;
+  }
+}
+
+/* ---------- Móvil: tira táctil de tarjetas ---------- */
+@media (max-width: 759px) {
+  .cm-stage-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .cm-case-cards {
+    height: auto;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .cm-case-cards li {
+    flex: 0 0 132px;
+    height: 176px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-stage-layer.is-entering,
+  .cm-stage-title span,
+  .cm-stage-kicker,
+  .cm-stage-person,
+  .cm-stage-text {
+    animation: none;
+  }
+
+  .cm-case-cards li,
+  .cm-case-card-media,
+  .cm-stage-bar span {
+    transition: none;
+  }
+
+  .cm-case-cards li:hover .cm-case-card-media {
+    transform: none;
+  }
+}

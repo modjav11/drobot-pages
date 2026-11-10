@@ -1,0 +1,205 @@
+/* ==========================================================
+   Vista Contacto (#/contacto): fotografía + formulario
+   Composición dividida inspirada en una referencia editorial.
+   ========================================================== */
+.contact-view {
+  position: relative;
+  min-height: calc(100vh - 2 * var(--frame));
+  min-height: calc(100dvh - 2 * var(--frame));
+  margin: var(--frame);
+  padding-top: var(--nav-height);
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--ice);
+}
+
+.contact-view[hidden] {
+  display: none;
+}
+
+/* ---------- Panel fotográfico ---------- */
+.ct-media {
+  position: sticky;
+  top: calc(var(--frame) + var(--nav-height));
+  height: calc(100vh - 2 * var(--frame) - var(--nav-height));
+  height: calc(100dvh - 2 * var(--frame) - var(--nav-height));
+  min-height: 520px;
+  overflow: hidden;
+  color: var(--white);
+  background: var(--deep);
+  isolation: isolate;
+}
+
+.ct-media-photo,
+.ct-media-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ct-media-photo {
+  object-fit: cover;
+  filter: saturate(0.85);
+}
+
+/* Tratamiento azul profundo y legibilidad del texto inferior. */
+.ct-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(18, 59, 104, 0.15) 0%, rgba(18, 59, 104, 0) 35%),
+    linear-gradient(0deg, rgba(18, 59, 104, 0.92) 0%, rgba(18, 59, 104, 0.35) 38%, rgba(18, 59, 104, 0) 62%),
+    linear-gradient(135deg, rgba(38, 118, 201, 0.28), rgba(18, 59, 104, 0.4));
+  mix-blend-mode: multiply;
+}
+
+/* Superficie de marca: retícula técnica discreta, sin simular una foto. */
+.ct-media-surface {
+  background:
+    linear-gradient(rgba(220, 234, 248, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(220, 234, 248, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(120% 90% at 70% 30%, rgba(38, 118, 201, 0.55) 0%, rgba(18, 59, 104, 0) 60%),
+    linear-gradient(160deg, #123b68 0%, #24364a 100%);
+}
+
+.ct-media-drawing {
+  position: absolute;
+  top: 8%;
+  right: -12%;
+  width: 92%;
+  height: auto;
+  aspect-ratio: 1;
+  fill: none;
+  stroke: rgba(220, 234, 248, 0.22);
+  stroke-width: 0.8;
+}
+
+.ct-media-drawing .is-accent {
+  stroke: rgba(220, 234, 248, 0.5);
+}
+
+.ct-media-drawing .is-faint {
+  stroke: rgba(220, 234, 248, 0.1);
+  stroke-dasharray: 3 6;
+}
+
+.ct-media-pending {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 3;
+  padding: 0.35rem 0.7rem;
+  border: 1px dashed rgba(220, 234, 248, 0.5);
+  border-radius: 100px;
+  color: var(--soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ct-media-copy {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 3.5rem);
+  right: clamp(1.5rem, 4vw, 3.5rem);
+  bottom: clamp(1.75rem, 4vw, 3.25rem);
+  z-index: 2;
+}
+
+.ct-media-kicker {
+  margin: 0 0 0.9rem;
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.ct-media-caption {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Panel del formulario ---------- */
+.ct-panel {
+  min-width: 0;
+  padding:
+    clamp(2.5rem, 5vw, 4.5rem)
+    clamp(1.5rem, 5vw, 5rem)
+    clamp(3rem, 6vw, 5.5rem);
+  background:
+    linear-gradient(180deg, var(--ice) 0%, var(--white) 70%);
+  container-type: inline-size;
+}
+
+.ct-panel-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.ct-eyebrow {
+  margin-bottom: 1rem;
+}
+
+.ct-panel h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
+}
+
+.ct-intro {
+  max-width: 46ch;
+  margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+  color: var(--muted);
+  font-size: 1.075rem;
+  line-height: 1.65;
+}
+
+/* ---------- Tableta y móvil: imagen arriba, formulario debajo ---------- */
+@media (max-width: 1023px) {
+  .contact-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ct-media {
+    position: relative;
+    top: auto;
+    height: clamp(260px, 52vw, 440px);
+    min-height: 0;
+  }
+
+  .ct-media-drawing {
+    top: -20%;
+    right: -6%;
+    width: 62%;
+  }
+
+  .ct-media-caption {
+    max-width: 22ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .ct-media {
+    height: 280px;
+  }
+
+  .ct-media-drawing {
+    top: -4%;
+    right: -30%;
+    width: 110%;
+  }
+
+  .ct-panel {
+    padding: 2.25rem 1.25rem 3rem;
+  }
+}
