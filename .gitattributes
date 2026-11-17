@@ -1,0 +1,2 @@
+# Scripts que se ejecutan en el VPS: siempre con saltos de línea LF.
+deploy/* text eol=lf
