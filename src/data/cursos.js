@@ -1,4 +1,4 @@
-// Cursos de Drobot (#/cursos).
+// Módulos de aprendizaje de Drobot (#/academia/modulos; antes #/cursos).
 //
 // ESTADO DE LOS DATOS: en el proyecto no existe todavía ningún curso
 // confirmado (nombres, temarios, horas, precios ni portadas). Los registros
@@ -51,8 +51,8 @@ const pendingCourse = (number, featured = false) => {
 
 export const cursos = {
   hero: {
-    eyebrow: 'DROBOT / FORMACIÓN',
-    title: 'Aprende a llevar la tecnología más lejos.',
+    eyebrow: 'DROBOT / ACADEMIA',
+    title: 'Módulos de aprendizaje',
     // Texto publicado en la línea de servicio «Educación y Academia STEM»
     // (content.services). No describe cursos concretos.
     description:

@@ -11,14 +11,17 @@ import { publishedKits } from '../data/kitsRobotica';
      #acerca, #servicios, #conectemos…  anclas internas de Inicio
      #/productos                        Productos
      #/kits-robotica[/:producto]        Kits de robótica
-     #/cursos                           Cursos
-     #/rutas-estudio[/:nivel]           Rutas de estudio
+     #/academia                         Academia (portada)
+     #/academia/modulos                 Módulos de aprendizaje
+     #/academia/certificaciones         Certificaciones
+     #/rutas-estudio[/:nivel]           Rutas de estudio (área de Academia)
      #/comunidad                        Comunidad
      #/proyectos                        Proyectos
      #/contacto                         Contacto
 
    Redirecciones (replaceState, sin entradas extra en el historial):
      #/servicios  → #/productos
+     #/cursos     → #/academia/modulos
      #/nosotros   → Inicio, sección #acerca
      nivel o producto desconocido → página padre
      cualquier otra ruta desconocida → Inicio
@@ -30,6 +33,10 @@ export const STUDY_LEVELS = studyLevels.map(level => ({
   label: level.name,
 }));
 
+// Páginas de Academia con ruta propia bajo #/academia/. Rutas de estudio
+// conserva su ruta histórica (#/rutas-estudio).
+export const ACADEMY_PAGES = ['modulos', 'certificaciones'];
+
 // Vistas con hash propio. `param` define una subruta opcional y `values`
 // devuelve sus valores válidos (se consulta en cada análisis).
 const VIEWS = {
@@ -38,7 +45,10 @@ const VIEWS = {
     param: 'product',
     values: () => publishedKits().map(kit => kit.slug),
   },
-  cursos: {},
+  academia: {
+    param: 'page',
+    values: () => ACADEMY_PAGES,
+  },
   'rutas-estudio': {
     param: 'level',
     values: () => STUDY_LEVELS.map(level => level.id),
@@ -51,10 +61,11 @@ const VIEWS = {
 // Rutas antiguas: destino y, para Inicio, la sección a mostrar.
 const LEGACY = {
   servicios: { path: 'productos' },
+  cursos: { path: 'academia/modulos' },
   nosotros: { path: 'home', section: 'acerca' },
 };
 
-const HOME = { view: 'home', level: null, product: null };
+const HOME = { view: 'home', level: null, product: null, page: null };
 
 /** Ruta → clave comparable («rutas-estudio/secundaria»). */
 export function routePath(route) {

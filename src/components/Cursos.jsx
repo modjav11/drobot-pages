@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { AcademyCrumbs } from './Academia';
 import CourseCover from './cursos/CourseCover';
 import CourseCard from './cursos/CourseCard';
 import FeaturedCourses from './cursos/FeaturedCourses';
@@ -9,9 +10,10 @@ import './Cursos.css';
 const { hero, featured, catalog, items } = cursos;
 const indexOf = course => items.indexOf(course);
 
-// Vista Cursos (#/cursos): portada, destacados y catálogo general.
-// Rutas de estudio se abre solo desde el submenú de Cursos.
-export default function Cursos() {
+// Vista Módulos de Academia (#/academia/modulos; antes #/cursos):
+// portada, destacados y catálogo general. La portada de Academia
+// (#/academia) solo enlaza aquí; el catálogo no se repite.
+export default function Cursos({ onOpenView }) {
   const titleRef = useRef(null);
   const [openId, setOpenId] = useState(null);
 
@@ -40,6 +42,12 @@ export default function Cursos() {
       <div className="cs-stage">
         <header className="cs-hero">
           <div className="cs-hero-copy">
+            <AcademyCrumbs
+              current="Módulos"
+              onOpenView={onOpenView}
+              tone="dark"
+            />
+
             <p className="eyebrow cs-eyebrow">{hero.eyebrow}</p>
 
             <h1 id="cs-title" ref={titleRef} tabIndex={-1}>

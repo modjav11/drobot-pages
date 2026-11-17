@@ -3,6 +3,10 @@ import { ChevronDown } from 'lucide-react';
 
 import { hrefFor } from './useHashView';
 
+/** ¿La ruta actual es `path` o una de sus subpáginas? */
+const isWithin = (routeKey, path) =>
+  routeKey === path || routeKey.startsWith(`${path}/`);
+
 // Demoras del hover (escritorio con ratón) para evitar parpadeos.
 const OPEN_DELAY = 120;
 const CLOSE_DELAY = 220;
@@ -17,7 +21,7 @@ const CLOSE_DELAY = 220;
  */
 export default function NavDropdown({
   item,
-  view,
+  routeKey,
   open,
   mobile,
   onOpen,
@@ -30,7 +34,12 @@ export default function NavDropdown({
   const focusFirst = useRef(false);
 
   const panelId = `site-submenu-${item.id}`;
-  const childActive = item.children.some(child => child.path === view);
+  // `routeKey` es la ruta completa («academia/modulos»,
+  // «rutas-estudio/secundaria»): las subpáginas de un hijo también lo
+  // marcan como activo.
+  const childActive = item.children.some(child =>
+    isWithin(routeKey, child.path)
+  );
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -94,7 +103,7 @@ export default function NavDropdown({
         <a
           className="site-nav-link"
           href={hrefFor(item.path)}
-          aria-current={view === item.path ? 'page' : undefined}
+          aria-current={routeKey === item.path ? 'page' : undefined}
           onClick={event => {
             // Un hover pendiente no debe reabrir el panel tras navegar.
             clearTimeout(timer.current);
@@ -135,7 +144,9 @@ export default function NavDropdown({
                 <a
                   className="site-submenu-link"
                   href={hrefFor(child.path)}
-                  aria-current={view === child.path ? 'page' : undefined}
+                  aria-current={
+                    isWithin(routeKey, child.path) ? 'page' : undefined
+                  }
                   onClick={event => {
                     clearTimeout(timer.current);
                     onNavigate(event, child.path);

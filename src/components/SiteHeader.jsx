@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
+  BadgeCheck,
   Boxes,
   FolderKanban,
+  LayoutGrid,
   Menu,
   Route,
   X,
@@ -30,15 +32,27 @@ const NAV = [
     ],
   },
   {
-    id: 'cursos',
-    label: 'Cursos',
-    path: 'cursos',
+    id: 'academia',
+    label: 'Academia',
+    path: 'academia',
     children: [
+      {
+        path: 'academia/modulos',
+        label: 'Módulos',
+        note: 'Catálogo de aprendizaje',
+        icon: LayoutGrid,
+      },
       {
         path: 'rutas-estudio',
         label: 'Rutas de estudio',
         note: 'De secundaria a nivel profesional',
         icon: Route,
+      },
+      {
+        path: 'academia/certificaciones',
+        label: 'Certificaciones',
+        note: 'Información en preparación',
+        icon: BadgeCheck,
       },
     ],
   },
@@ -248,7 +262,7 @@ export default function SiteHeader({
                   <NavDropdown
                     key={item.id}
                     item={item}
-                    view={view}
+                    routeKey={routeKey}
                     open={submenu === item.id}
                     mobile={mobile}
                     onOpen={() => setSubmenu(item.id)}

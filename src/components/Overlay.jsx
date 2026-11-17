@@ -15,7 +15,9 @@ import ServicesCarousel from './ServicesCarousel';
 import InstagramGallery from './InstagramGallery';
 import KitsRobotica from './KitsRobotica';
 import KitDetail from './kits/KitDetail';
+import Academia from './Academia';
 import Cursos from './Cursos';
+import Certificaciones from './Certificaciones';
 import RutasEstudio from './RutasEstudio';
 import Proyectos from './Proyectos';
 import StudyLevelDetail from './routes/StudyLevelDetail';
@@ -366,7 +368,19 @@ export default function Overlay({
         <KitDetail key={kit.id} kit={kit} onOpenView={openView} />
       )}
 
-      {view === 'cursos' && <Cursos />}
+      {/* Academia: portada de acceso y sus páginas. Módulos reutiliza la
+          antigua vista Cursos (#/cursos redirige a #/academia/modulos). */}
+      {view === 'academia' && !route.page && (
+        <Academia onOpenView={openView} />
+      )}
+
+      {view === 'academia' && route.page === 'modulos' && (
+        <Cursos onOpenView={openView} />
+      )}
+
+      {view === 'academia' && route.page === 'certificaciones' && (
+        <Certificaciones onOpenView={openView} />
+      )}
 
       {view === 'rutas-estudio' && !level && (
         <RutasEstudio onOpenView={openView} />

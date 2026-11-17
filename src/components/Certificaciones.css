@@ -1,0 +1,338 @@
+/* ==========================================================
+   Vista Certificaciones (#/academia/certificaciones)
+   Panel claro con retícula, como Academia.
+   ========================================================== */
+.certifications {
+  position: relative;
+  min-height: calc(100vh - 2 * var(--frame));
+  min-height: calc(100dvh - 2 * var(--frame));
+  margin: var(--frame);
+  padding:
+    calc(var(--nav-height) + clamp(2.5rem, 6vw, 5rem))
+    max(5vw, 1.25rem)
+    clamp(4rem, 8vw, 7rem);
+  overflow-x: clip;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(18, 59, 104, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(18, 59, 104, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+    var(--ice);
+}
+
+.ce-head,
+.ce-section {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.ce-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.certifications h1 {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--deep);
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.certifications h1:focus {
+  outline: none;
+}
+
+.ce-intro {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.ce-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px dashed #a9bfd6;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--deep);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ce-status svg {
+  flex: none;
+  color: var(--blue);
+}
+
+/* ---------- Emblema ---------- */
+.ce-emblem {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+}
+
+.ce-orbit {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ce-orbit.is-outer {
+  inset: 0;
+  border: 1px solid rgba(18, 59, 104, 0.14);
+}
+
+.ce-orbit.is-mid {
+  inset: 12%;
+  border: 2px dashed rgba(38, 118, 201, 0.5);
+  animation: ce-spin 60s linear infinite;
+}
+
+.ce-orbit.is-inner {
+  inset: 26%;
+  background:
+    radial-gradient(circle at 30% 25%, #2f84d8 0%, var(--deep) 70%);
+  box-shadow: 0 30px 60px -30px rgba(18, 59, 104, 0.7);
+}
+
+.ce-emblem-core {
+  position: absolute;
+  inset: 26%;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ce-emblem-core svg {
+  width: 42%;
+  height: 42%;
+}
+
+.ce-tick {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 5px var(--soft);
+}
+
+.ce-tick.is-n { top: -5px; left: calc(50% - 5px); }
+.ce-tick.is-s { bottom: -5px; left: calc(50% - 5px); }
+.ce-tick.is-e { right: -5px; top: calc(50% - 5px); }
+.ce-tick.is-w { left: -5px; top: calc(50% - 5px); }
+
+@keyframes ce-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Secciones ---------- */
+.ce-section {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.ce-section h2 {
+  margin: 0.5rem 0 0;
+  color: var(--deep);
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.ce-section-note {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.ce-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Espacio reservado. */
+.ce-slot,
+.ce-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: 18px;
+}
+
+.ce-slot {
+  border: 1px dashed #a9bfd6;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.ce-slot-seal {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px dashed rgba(38, 118, 201, 0.5);
+  border-radius: 50%;
+  color: rgba(38, 118, 201, 0.7);
+}
+
+.ce-slot-seal svg {
+  width: 30px;
+  height: 30px;
+}
+
+.ce-slot-code {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  color: rgba(18, 59, 104, 0.45);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.ce-slot-label {
+  margin: 0.5rem 0 0;
+  color: var(--deep);
+  font-weight: 700;
+}
+
+.ce-slot-lines {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ce-slot-lines span {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--soft);
+}
+
+.ce-slot-lines span:last-child {
+  width: 60%;
+}
+
+/* Certificación publicada. */
+.ce-card {
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.ce-card-logo {
+  width: auto;
+  max-width: 140px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.ce-card-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--blue);
+}
+
+.ce-card h3 {
+  margin: 0.25rem 0 0;
+  color: var(--deep);
+  font-size: 1.2rem;
+}
+
+.ce-card-issuer {
+  margin: 0;
+  color: var(--blue-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.ce-card-text {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Área de distintivos. */
+.ce-badges {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1rem);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ce-badge-slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed #a9bfd6;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(18, 59, 104, 0.035) 0 10px,
+      transparent 10px 20px
+    ),
+    var(--white);
+  color: rgba(18, 59, 104, 0.4);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1023px) {
+  .ce-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ce-emblem {
+    width: min(70%, 280px);
+  }
+
+  .ce-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 699px) {
+  .ce-emblem {
+    width: min(60%, 200px);
+  }
+
+  .ce-grid,
+  .ce-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ce-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-orbit.is-mid {
+    animation: none;
+  }
+}

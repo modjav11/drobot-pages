@@ -1,0 +1,507 @@
+/* ==========================================================
+   Vista Academia (#/academia): portada de acceso.
+   Panel claro con retícula, como Rutas de estudio.
+   ========================================================== */
+.academy {
+  position: relative;
+  min-height: calc(100vh - 2 * var(--frame));
+  min-height: calc(100dvh - 2 * var(--frame));
+  margin: var(--frame);
+  padding:
+    calc(var(--nav-height) + clamp(2.5rem, 6vw, 5rem))
+    max(5vw, 1.25rem)
+    clamp(4rem, 8vw, 7rem);
+  overflow-x: clip;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(18, 59, 104, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(18, 59, 104, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(circle at 88% 6%, rgba(38, 118, 201, 0.14), transparent 38%),
+    var(--ice);
+}
+
+.ac-head,
+.ac-areas {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+/* Cabecera editorial: título enorme y texto a la derecha. */
+.ac-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  grid-template-areas:
+    'eyebrow eyebrow'
+    'title   copy';
+  align-items: end;
+  gap: 0 clamp(2rem, 5vw, 5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.ac-head .eyebrow {
+  grid-area: eyebrow;
+}
+
+.academy h1 {
+  grid-area: title;
+  margin: 0.75rem 0 0;
+  color: var(--deep);
+  font-size: clamp(3.25rem, 11vw, 9.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.academy h1:focus {
+  outline: none;
+}
+
+.ac-head-copy {
+  grid-area: copy;
+  padding-bottom: 0.6rem;
+}
+
+.ac-intro {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.ac-lead {
+  margin: 0.9rem 0 0;
+  color: var(--blue-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Accesos ---------- */
+.ac-areas {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: auto auto;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: 0;
+  list-style: none;
+}
+
+.ac-area.is-modulos {
+  grid-row: span 2;
+}
+
+.ac-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(18, 59, 104, 0.06);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.ac-card:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.ac-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.ac-card-index {
+  color: var(--blue-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.ac-card-title {
+  color: var(--deep);
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.is-modulos .ac-card-title {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+}
+
+.ac-card-text {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.ac-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--deep);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.ac-card-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--blue);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .ac-card:hover {
+    border-color: rgba(38, 118, 201, 0.35);
+    box-shadow: 0 28px 50px -30px rgba(18, 59, 104, 0.45);
+    transform: translateY(-4px);
+  }
+
+  .ac-card:hover .ac-card-arrow {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: var(--white);
+    transform: translate(3px, -3px);
+  }
+
+  .ac-card:hover .ac-module-tile:nth-child(1) {
+    transform: translate(-6px, 4px) rotate(-8deg);
+  }
+
+  .ac-card:hover .ac-module-tile:nth-child(2) {
+    transform: translate(6px, -6px) rotate(6deg);
+  }
+
+  .ac-card:hover .ac-seal-ring {
+    transform: rotate(40deg);
+  }
+}
+
+/* Respuesta táctil. */
+.ac-card:active {
+  transform: scale(0.985);
+  transition-duration: 0.12s;
+}
+
+/* ---------- Composiciones gráficas ---------- */
+.ac-visual {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+/* Módulos: abanico de superficies de marca (las mismas de las tarjetas). */
+.ac-visual-modules {
+  min-height: clamp(240px, 30vw, 380px);
+  flex: 1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(circle at 80% 15%, rgba(38, 118, 201, 0.65), transparent 50%),
+    linear-gradient(160deg, var(--deep) 0%, #0b2440 100%);
+}
+
+.ac-module-tile {
+  position: absolute;
+  width: min(46%, 300px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.7);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ac-module-tile:nth-child(1) {
+  top: 14%;
+  left: 8%;
+  transform: rotate(-6deg);
+}
+
+.ac-module-tile:nth-child(2) {
+  top: 8%;
+  right: 8%;
+  transform: rotate(4deg);
+}
+
+.ac-module-tile:nth-child(3) {
+  bottom: 8%;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%) rotate(-1deg);
+}
+
+/* Rutas: trayecto de cuatro etapas. */
+.ac-visual-routes {
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 2.5vw, 2rem) 1.25rem;
+  background:
+    linear-gradient(rgba(18, 59, 104, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(18, 59, 104, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--soft);
+}
+
+.ac-route {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Línea de conexión entre medallones. */
+.ac-route::before {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--blue) 0 8px,
+    transparent 8px 14px
+  );
+}
+
+.ac-route-stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.ac-route-node {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease, color 0.25s ease;
+}
+
+.ac-route-stop:last-child .ac-route-node {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--white);
+}
+
+.ac-route-label {
+  color: var(--deep);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@media (hover: hover) {
+  .ac-card:hover .ac-route-node {
+    transform: translateY(-3px);
+  }
+
+  .ac-card:hover .ac-route-stop:nth-child(2) .ac-route-node { transition-delay: 60ms; }
+  .ac-card:hover .ac-route-stop:nth-child(3) .ac-route-node { transition-delay: 120ms; }
+  .ac-card:hover .ac-route-stop:nth-child(4) .ac-route-node { transition-delay: 180ms; }
+}
+
+/* Certificaciones: sello en preparación (trazo discontinuo). */
+.ac-visual-certs {
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(38, 118, 201, 0.12), transparent 60%),
+    linear-gradient(rgba(18, 59, 104, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(18, 59, 104, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--ice);
+}
+
+.ac-seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+}
+
+.ac-seal-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed rgba(38, 118, 201, 0.55);
+  border-radius: 50%;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ac-seal-ring.is-inner {
+  inset: 16px;
+  border: 1px solid rgba(18, 59, 104, 0.18);
+  background: var(--white);
+}
+
+.ac-seal-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  color: var(--blue);
+}
+
+/* ---------- Migas de las páginas internas ---------- */
+.ac-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.ac-crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ac-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.ac-crumbs a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.ac-crumbs.tone-light {
+  color: var(--muted);
+}
+
+.ac-crumbs.tone-light a {
+  color: var(--blue-text);
+}
+
+.ac-crumbs.tone-dark {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ac-crumbs.tone-dark a {
+  color: var(--white);
+}
+
+.ac-crumbs.tone-dark a:focus-visible {
+  outline-color: #8ec5ff;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1023px) {
+  .ac-head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'eyebrow'
+      'title'
+      'copy';
+  }
+
+  .ac-head-copy {
+    max-width: 40rem;
+    margin-top: 1.25rem;
+    padding-bottom: 0;
+  }
+
+  .ac-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ac-area.is-modulos {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .ac-visual-modules {
+    min-height: 300px;
+  }
+
+  .ac-module-tile:nth-child(1) {
+    left: 12%;
+  }
+
+  .ac-module-tile:nth-child(2) {
+    right: 12%;
+  }
+}
+
+@media (max-width: 699px) {
+  .ac-areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ac-visual-modules {
+    min-height: 220px;
+  }
+
+  .ac-route-label {
+    font-size: 0.66rem;
+  }
+
+  .ac-route-node {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ac-route::before {
+    top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-card,
+  .ac-card-arrow,
+  .ac-module-tile,
+  .ac-route-node,
+  .ac-seal-ring {
+    transition: none;
+  }
+
+  .ac-card:hover,
+  .ac-card:active {
+    transform: none;
+  }
+}
