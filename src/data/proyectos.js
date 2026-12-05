@@ -8,10 +8,11 @@
 // registro; los componentes no necesitan cambios. No añadir autores,
 // métricas ni contenidos sin datos confirmados.
 //
-// PENDIENTE DE INFRAESTRUCTURA: cuentas de usuario y publicación de
-// proyectos por los propios usuarios. El sitio es estático (sin backend,
-// base de datos ni servicio de autenticación), así que los proyectos se
-// publican editando este archivo. Mientras tanto, la vista invita a enviar
+// PENDIENTE DE INFRAESTRUCTURA: publicación de proyectos por los propios
+// usuarios. El sitio es estático (sin backend ni base de datos), así que
+// los proyectos se publican editando este archivo. El acceso a cuentas
+// está en la interfaz y necesita VITE_API_AUTH_URL (ver
+// components/auth/authService.js). Mientras tanto, la vista invita a enviar
 // proyectos mediante Contacto.
 //
 // Campos (todos opcionales salvo id y slug):
@@ -84,9 +85,10 @@ export const proyectos = {
     cta: 'Compartir mi proyecto',
   },
 
-  // Seis espacios: con la tarjeta principal (2 × 2) completan exactamente
-  // la cuadrícula de escritorio de tres columnas.
-  items: [1, 2, 3, 4, 5, 6].map(pendingProject),
+  // Siete espacios: con la tarjeta principal (dos filas) completan
+  // exactamente la cuadrícula de escritorio de cuatro columnas (diseño de
+  // la rama neto). Con seis quedaría una celda vacía.
+  items: [1, 2, 3, 4, 5, 6, 7].map(pendingProject),
 };
 
 export const pendingProjectText = {

@@ -1,5 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowUpRight, LogIn, LogOut, UserPlus } from 'lucide-react';
+
+import AuthModal from './auth/AuthModal';
+import { clearStoredSession, getStoredSession } from './auth/authService';
 
 import ProjectsGallery from './proyectos/ProjectsGallery';
 import { useSavedProjects } from './proyectos/useSavedProjects';
@@ -11,13 +14,27 @@ import './Proyectos.css';
 // Vista Proyectos (#/proyectos): portafolio de proyectos con tutorial
 // propio (#/proyectos/:slug). Se abre desde el submenú de Comunidad.
 //
-// Cuentas de usuario y publicación en línea: pendientes de infraestructura
-// (el sitio no tiene backend). Los proyectos se publican en
-// data/proyectos.js y, mientras tanto, se reciben mediante Contacto.
+// Cuentas de usuario: la barra «Iniciar sesión / Registrarse» siempre está
+// visible y usa el servicio configurado en VITE_API_AUTH_URL
+// (auth/authService.js). Sin él, el formulario informa de que las cuentas
+// aún no están disponibles; no se simulan sesiones.
+//
+// Publicación de proyectos por los usuarios: pendiente de un servicio de
+// almacenamiento. Hoy se publican en data/proyectos.js y se reciben
+// mediante Contacto.
 export default function Proyectos({ onOpenView }) {
   const titleRef = useRef(null);
   const items = publishedProjects();
   const { saved, toggle, available } = useSavedProjects();
+
+  const [session, setSession] = useState(getStoredSession);
+  const [authMode, setAuthMode] = useState(null);
+  const userName = session?.user.name || session?.user.email;
+
+  function logout() {
+    clearStoredSession();
+    setSession(null);
+  }
 
   // Al entrar en la vista, el foco pasa al título.
   useEffect(() => {
@@ -36,6 +53,41 @@ export default function Proyectos({ onOpenView }) {
             <ArrowLeft size={18} aria-hidden="true" />
             Comunidad
           </a>
+
+          <div className="pj-auth-bar">
+            {session ? (
+              <>
+                <span className="pj-user-badge">
+                  Hola, <strong>{userName}</strong>
+                </span>
+                <button type="button" className="pj-auth-btn" onClick={logout}>
+                  <LogOut size={15} aria-hidden="true" />
+                  Cerrar sesión
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="pj-auth-btn"
+                  aria-haspopup="dialog"
+                  onClick={() => setAuthMode('login')}
+                >
+                  <LogIn size={15} aria-hidden="true" />
+                  Iniciar sesión
+                </button>
+                <button
+                  type="button"
+                  className="pj-auth-btn is-primary"
+                  aria-haspopup="dialog"
+                  onClick={() => setAuthMode('register')}
+                >
+                  <UserPlus size={15} aria-hidden="true" />
+                  Registrarse
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="pj-head-grid">
@@ -79,6 +131,13 @@ export default function Proyectos({ onOpenView }) {
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </aside>
+
+      <AuthModal
+        isOpen={authMode !== null}
+        initialMode={authMode ?? 'login'}
+        onClose={() => setAuthMode(null)}
+        onAuthSuccess={setSession}
+      />
     </main>
   );
 }

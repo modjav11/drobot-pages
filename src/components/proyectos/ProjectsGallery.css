@@ -1,7 +1,9 @@
 /* ==========================================================
    Galería de proyectos (bento)
-   Escritorio: 3 columnas; la tarjeta principal ocupa 2 × 2, de modo que
-   seis tarjetas completan la cuadrícula. Tableta: 2 columnas. Móvil: 1.
+   Distribución de la rama neto. Escritorio (≥ 1200 px): columna principal
+   más ancha y tres columnas; la tarjeta principal ocupa dos filas, de modo
+   que siete tarjetas completan la cuadrícula. 1024–1199 px: principal y dos
+   columnas. Tableta: 2 columnas. Móvil: 1.
    ========================================================== */
 .pg-bento-wrap {
   max-width: 1320px;
@@ -10,7 +12,7 @@
 
 .pg-bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
   grid-auto-rows: minmax(280px, auto);
   gap: 1.25rem;
   align-items: stretch;
@@ -26,7 +28,6 @@
 
 @media (min-width: 1024px) {
   .pg-bento-item.is-featured {
-    grid-column: span 2;
     grid-row: span 2;
   }
 }
@@ -59,12 +60,10 @@
   background: rgba(255, 255, 255, 0.06);
 }
 
-@media (min-width: 1024px) {
-  .pg-bento-item.is-featured .pg-bento-media {
-    aspect-ratio: auto;
-    flex: 1 1 auto;
-    min-height: 320px;
-  }
+.pg-bento-item.is-featured .pg-bento-media {
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+  min-height: 280px;
 }
 
 .pg-bento-slot,
@@ -109,10 +108,8 @@
   color: #ffffff;
 }
 
-@media (min-width: 1024px) {
-  .pg-bento-item.is-featured .pg-bento-title {
-    font-size: clamp(1.25rem, 2.2vw, 2rem);
-  }
+.pg-bento-item.is-featured .pg-bento-title {
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
 }
 
 /* El enlace del título cubre toda la tarjeta. */
@@ -234,6 +231,12 @@
 
 .pg-bento-card:hover .pg-bento-more {
   color: #ffffff;
+}
+
+@media (max-width: 1199px) and (min-width: 1024px) {
+  .pg-bento-grid {
+    grid-template-columns: 1.2fr repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 1023px) {

@@ -74,3 +74,19 @@ Guarda la foto en `public/images/servicio.jpg`. `image: null` muestra el placeho
 La compilación valida imports y JSX. La presencia, fidelidad y orientación del dron solo pueden comprobarse con el GLB definitivo. Los textos e imágenes de servicios están pendientes deliberadamente. No se ha desplegado esta base: el entregable es el código fuente solicitado.
 
 Documentación: https://drei.docs.pmnd.rs/controls/scroll-controls
+
+## Proyectos y cuentas de usuario
+
+`#/proyectos` muestra la galería y `#/proyectos/:slug` el tutorial de cada proyecto (portada, autor, descripción, vídeo, materiales y pasos). Los proyectos se publican en `src/data/proyectos.js`; los campos están documentados en ese archivo.
+
+Los botones **Iniciar sesión** y **Registrarse** están siempre visibles. Autentican contra un servicio real, que se indica al compilar:
+
+```bash
+VITE_API_AUTH_URL=https://api.ejemplo.mx/auth npm run build
+```
+
+Contrato esperado (JSON): `POST /login { email, password }` y `POST /register { name, email, password }`, que responden `{ token, user: { id, name, email } }` o `{ message }` con 401 (credenciales incorrectas) o 409 (correo ya registrado). Detalles en `src/components/auth/authService.js`.
+
+Sin `VITE_API_AUTH_URL` (situación actual: el sitio es estático y no hay backend) los formularios validan los datos y avisan de que las cuentas aún no están disponibles. No se crean cuentas ni sesiones locales y las contraseñas nunca se guardan en el navegador.
+
+Pendiente de infraestructura: el servicio de autenticación y un servicio de almacenamiento (base de datos y archivos) para que las personas registradas publiquen sus proyectos con texto, imágenes, vídeos y materiales. En producción la variable debe estar disponible durante `npm run build` dentro de la imagen Docker del VPS.
