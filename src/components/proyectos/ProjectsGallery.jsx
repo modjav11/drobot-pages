@@ -1,94 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
-import { Plus } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Bookmark, Eye } from 'lucide-react';
 
 import { MediaSlot } from '../comunidad/shared';
 import { pendingProjectText, projectTitle } from '../../data/proyectos';
 import './ProjectsGallery.css';
 
-// Duración de la expansión (debe coincidir con ProjectsGallery.css).
-const EXPAND_MS = 750;
+function getInitials(name = 'DR') {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
 
-const pad = value => String(value).padStart(2, '0');
-const clampPct = value => Math.max(0, Math.min(100, value));
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/**
- * Galería de proyectos (trasladada de «Casos de Éxito» de Comunidad).
- *
- * La tarjeta elegida se expande hasta ocupar el escenario. La expansión es
- * una animación CSS (clip-path) de la capa nueva, que parte del rectángulo
- * de la tarjeta y siempre queda recortada por el escenario (overflow:
- * hidden). No usa View Transitions: sus capas se pintan sobre toda la
- * ventana y no respetan el recorte del contenedor.
- */
-export default function ProjectsGallery({ items }) {
-  const [state, setState] = useState({
-    active: 0,
-    previous: null,
-    origin: null,
-    seq: 0,
-  });
-
-  const stageMediaRef = useRef(null);
+export default function ProjectsGallery({ items = [], onToggleBookmark }) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const cardRefs = useRef([]);
-  const clearTimer = useRef(0);
 
-  useEffect(() => () => clearTimeout(clearTimer.current), []);
-
-  /**
-   * Punto de partida de la expansión, en % del escenario: el rectángulo de
-   * la tarjeta. Si la tarjeta está fuera (tableta y móvil, bajo la imagen),
-   * la capa se abre desde el centro.
-   */
-  function originFor(index) {
-    const stage = stageMediaRef.current?.getBoundingClientRect();
-    const card = cardRefs.current[index]?.getBoundingClientRect();
-
-    if (!stage || !card || !stage.width || !stage.height) return null;
-
-    const inside =
-      card.left >= stage.left - 1 &&
-      card.right <= stage.right + 1 &&
-      card.top >= stage.top - 1 &&
-      card.bottom <= stage.bottom + 1;
-
-    if (!inside) return { t: 22, r: 22, b: 22, l: 22 };
-
-    return {
-      t: clampPct(((card.top - stage.top) / stage.height) * 100),
-      r: clampPct(((stage.right - card.right) / stage.width) * 100),
-      b: clampPct(((stage.bottom - card.bottom) / stage.height) * 100),
-      l: clampPct(((card.left - stage.left) / stage.width) * 100),
-    };
-  }
-
-  function select(index) {
-    if (index === state.active) return;
-
-    clearTimeout(clearTimer.current);
-
-    const reduced = prefersReducedMotion();
-
-    // La capa anterior queda debajo mientras la nueva se expande. Un clic
-    // durante la expansión la sustituye sin esperar: nada queda bloqueado.
-    setState(current => ({
-      active: index,
-      previous: reduced ? null : current.active,
-      origin: reduced ? null : originFor(index),
-      seq: current.seq + 1,
-    }));
-
-    if (!reduced) {
-      clearTimer.current = setTimeout(
-        () => setState(current => ({ ...current, previous: null })),
-        EXPAND_MS + 50
-      );
-    }
-  }
-
-  // ← → (e Inicio / Fin) mueven el foco entre tarjetas.
   function handleKeyDown(event, index) {
     const keys = {
       ArrowRight: index + 1,
@@ -100,121 +29,103 @@ export default function ProjectsGallery({ items }) {
     if (!(event.key in keys)) return;
 
     event.preventDefault();
-
     const next = (keys[event.key] + items.length) % items.length;
-
+    setSelectedIndex(next);
     cardRefs.current[next]?.focus();
   }
 
-  const { active, previous, origin, seq } = state;
-  const current = items[active];
-  const facts = [current.category, current.date, current.status].filter(Boolean);
-
-  const originStyle = origin
-    ? {
-        '--from-t': `${origin.t}%`,
-        '--from-r': `${origin.r}%`,
-        '--from-b': `${origin.b}%`,
-        '--from-l': `${origin.l}%`,
-      }
-    : undefined;
-
   return (
-    <div className="pg-stage">
-      <div ref={stageMediaRef} className="pg-stage-media">
-        {previous !== null && (
-          <div className="pg-stage-layer is-previous" key={`prev-${previous}-${seq}`}>
-            <MediaSlot
-              media={{ ...items[previous], id: items[previous].mediaId }}
-              tone="deep"
-            />
-          </div>
-        )}
-
-        <div
-          className={`pg-stage-layer is-current${previous !== null ? ' is-entering' : ''}`}
-          key={`cur-${active}-${seq}`}
-          style={originStyle}
-        >
-          <MediaSlot media={{ ...current, id: current.mediaId }} tone="deep" />
-        </div>
-      </div>
-
-      {/* La información se vuelve a montar para animar su entrada. */}
-      <div
-        className="pg-stage-info"
-        id="pg-panel"
-        aria-live="polite"
-        key={`info-${active}`}
-      >
-        <p className="pg-stage-kicker">
-          <span>{pad(active + 1)}</span>
-          {current.category}
-        </p>
-
-        <h2 className="pg-stage-title">
-          <span>{projectTitle(current, active)}</span>
-        </h2>
-
-        <p className="pg-stage-text">
-          {current.description ?? pendingProjectText.description}
-        </p>
-
-        {facts.length > 0 && (
-          <p className="pg-stage-facts">{facts.join(' · ')}</p>
-        )}
-      </div>
-
-      <div className="pg-stage-progress" aria-hidden="true">
-        <span className="pg-stage-count">
-          {pad(active + 1)}
-          <small> / {pad(items.length)}</small>
-        </span>
-
-        <span className="pg-stage-bar">
-          <span style={{ width: `${((active + 1) / items.length) * 100}%` }} />
-        </span>
-      </div>
-
-      <ul className="pg-cards" aria-label="Seleccionar proyecto">
+    <section className="pg-bento-wrap" aria-label="Galería de proyectos">
+      <div className="pg-bento-grid">
         {items.map((item, index) => {
           const title = projectTitle(item, index);
-          const isActive = index === active;
+          const isFeatured = index === 0 || Boolean(item.featured);
+          const isSelected = index === selectedIndex;
+          const authorName = item.author || 'Drobot Dev Team';
+          const viewsCount = typeof item.views === 'number' ? item.views : 18 + index * 2;
+          const isBookmarked = Boolean(item.bookmarked);
+          const projectId = item.id ?? `proyecto-${String(index + 1).padStart(2, '0')}`;
 
           return (
-            <li key={item.id}>
-              <button
-                ref={element => (cardRefs.current[index] = element)}
-                type="button"
-                className="pg-card"
-                aria-pressed={isActive}
-                aria-controls="pg-panel"
-                aria-label={`${title}${item.category ? `, ${item.category}` : ''}`}
-                onClick={() => select(index)}
-                onKeyDown={event => handleKeyDown(event, index)}
-              >
+            <article
+              key={projectId}
+              ref={el => (cardRefs.current[index] = el)}
+              tabIndex={0}
+              className={[
+                'pg-bento-card',
+                isFeatured ? 'is-featured' : '',
+                isSelected ? 'is-selected' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              aria-label={title}
+              onClick={() => setSelectedIndex(index)}
+              onKeyDown={e => handleKeyDown(e, index)}
+            >
+              <div className="pg-bento-media">
                 <MediaSlot
                   media={{ ...item, id: item.mediaId }}
-                  className="pg-card-media"
+                  className="pg-bento-slot"
                   tone="deep"
                 />
+              </div>
 
-                <span className="pg-card-info" aria-hidden="true">
-                  <span className="pg-card-number">{pad(index + 1)}</span>
-                  <span className="pg-card-title">{title}</span>
-                  <span className="pg-card-text">
-                    {item.description ?? pendingProjectText.description}
+              <div className="pg-bento-body">
+                <div className="pg-bento-header">
+                  <h2 className="pg-bento-title">{title}</h2>
+
+                  <button
+                    type="button"
+                    className={`pg-bookmark-btn ${isBookmarked ? 'is-active' : ''}`}
+                    aria-label={
+                      isBookmarked
+                        ? `Quitar ${title} de guardados`
+                        : `Guardar ${title}`
+                    }
+                    aria-pressed={isBookmarked}
+                    onClick={e => {
+                      e.stopPropagation();
+                      onToggleBookmark?.(projectId);
+                    }}
+                  >
+                    <Bookmark
+                      size={18}
+                      fill={isBookmarked ? 'currentColor' : 'none'}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+
+                <div className="pg-bento-author">
+                  {item.authorAvatar ? (
+                    <img
+                      src={item.authorAvatar}
+                      alt={authorName}
+                      className="pg-author-avatar"
+                    />
+                  ) : (
+                    <span className="pg-author-fallback" aria-hidden="true">
+                      {getInitials(authorName)}
+                    </span>
+                  )}
+                  <span className="pg-author-name">{authorName}</span>
+                </div>
+
+                <p className="pg-bento-desc">
+                  {item.description ?? pendingProjectText.description}
+                </p>
+
+                <div className="pg-bento-footer">
+                  <span className="pg-bento-views" title="Visualizaciones">
+                    <Eye size={16} aria-hidden="true" />
+                    <span>{viewsCount}</span>
                   </span>
-                  <span className="pg-card-more">
-                    <Plus size={14} />
-                    <span>{isActive ? 'Activo' : 'Ver proyecto'}</span>
-                  </span>
-                </span>
-              </button>
-            </li>
+                </div>
+              </div>
+            </article>
           );
         })}
-      </ul>
-    </div>
+      </div>
+    </section>
   );
 }

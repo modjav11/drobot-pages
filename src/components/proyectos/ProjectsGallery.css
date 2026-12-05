@@ -1,442 +1,199 @@
-/* ==========================================================
-   Galería de Proyectos (proyectos/ProjectsGallery.jsx)
-   Trasladada de comunidad/CommunitySuccessStories.css (que se conserva
-   sin uso). Cambios: prefijo pg-, sin View Transitions (la expansión es
-   un clip-path dentro del escenario) y datos de proyecto en lugar de
-   persona y rol.
-   ========================================================== */
-/* ---------- Escenario ---------- */
-.pg-stage {
-  position: relative;
-  min-height: clamp(560px, 58vw, 760px);
-  margin-top: clamp(2rem, 4vw, 3rem);
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 6px;
-  background: #0d2c4f;
-  box-shadow: 0 40px 80px -48px rgba(0, 0, 0, 0.7);
+.pg-bento-wrap {
+  max-width: 1320px;
+  margin: 2.25rem auto 0;
 }
 
-.pg-stage-media {
-  position: absolute;
-  inset: 0;
+.pg-bento-grid {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(280px, auto);
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
-.pg-stage-layer {
-  position: absolute;
-  inset: 0;
-}
-
-.pg-stage-layer.is-current {
-  z-index: 1;
-}
-
-.pg-stage-layer .cm-media {
-  width: 100%;
-  height: 100%;
-}
-
-/* Expansión: la capa nueva se abre desde el rectángulo de la tarjeta
-   (--from-*, calculado en ProjectsGallery.jsx) hasta llenar el escenario.
-   clip-path no cambia el tamaño de nada y el escenario recorta con
-   overflow: hidden, así que la animación no sale del contenedor. */
-.pg-stage-layer.is-entering {
-  animation: pg-stage-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Zoom moderado de la fotografía mientras se expande. */
-.pg-stage-layer.is-entering .cm-media {
-  animation: pg-stage-zoom 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes pg-stage-in {
-  from {
-    clip-path: inset(
-      var(--from-t, 58%) var(--from-r, 4%) var(--from-b, 6%) var(--from-l, 48%)
-      round 6px
-    );
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 0);
-  }
-}
-
-@keyframes pg-stage-zoom {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: none;
-  }
-}
-
-/* Velo para la legibilidad del texto sobre la fotografía. */
-.pg-stage-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background:
-    linear-gradient(90deg, rgba(13, 44, 79, 0.92) 0%, rgba(13, 44, 79, 0.5) 42%, rgba(13, 44, 79, 0) 72%),
-    linear-gradient(0deg, rgba(13, 44, 79, 0.85) 0%, rgba(13, 44, 79, 0) 42%);
-  pointer-events: none;
-}
-
-.pg-stage-info {
-  position: absolute;
-  z-index: 3;
-  top: clamp(1.75rem, 4vw, 3.5rem);
-  left: clamp(1.5rem, 4vw, 3.5rem);
-  max-width: min(40%, 500px);
-}
-
-.pg-stage-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0 0 1rem;
-  color: #8ec5ff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.pg-stage-kicker span {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-}
-
-/* El título aparece desde abajo, tras una máscara. */
-.pg-stage-title {
-  margin: 0 0 1rem;
-  /* Ahora es h2 (la página tiene su h1): se fija el blanco frente al color
-     global de los h2. */
-  color: var(--white);
-  overflow: hidden;
-  font-size: clamp(3rem, 6vw, 6rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.pg-stage-title span {
-  display: block;
-  animation: pg-title-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
-}
-
-.pg-stage-facts {
-  margin: 0 0 0.75rem;
-  color: var(--white);
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.pg-stage-text {
-  margin: 0;
-  color: #c9dbef;
-  line-height: 1.7;
-}
-
-.pg-stage-kicker,
-.pg-stage-facts,
-.pg-stage-text {
-  animation: pg-fade-up 0.7s ease 0.5s both;
-}
-
-@keyframes pg-title-in {
-  from {
-    transform: translateY(105%);
-  }
-}
-
-@keyframes pg-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-.pg-stage-progress {
-  position: absolute;
-  z-index: 3;
-  top: clamp(1.75rem, 4vw, 3.5rem);
-  right: clamp(1.5rem, 3vw, 2.5rem);
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.pg-stage-count {
-  font-size: 2rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
-}
-
-.pg-stage-count small {
-  color: #8ec5ff;
-  font-size: 0.9rem;
-  letter-spacing: 0.08em;
-}
-
-.pg-stage-bar {
-  position: relative;
-  width: clamp(80px, 12vw, 180px);
-  height: 2px;
-  background: rgba(255, 255, 255, 0.25);
-}
-
-.pg-stage-bar span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: #8ec5ff;
-  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ---------- Tarjetas ---------- */
-.pg-cards {
-  position: absolute;
-  z-index: 3;
-  right: clamp(1.5rem, 3vw, 2.5rem);
-  bottom: clamp(1.5rem, 3vw, 2.5rem);
-  display: flex;
-  gap: 10px;
-  width: min(56%, 760px);
-  height: clamp(190px, 17vw, 240px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pg-cards li {
-  flex: 1 1 0;
-  min-width: 0;
-  transition:
-    flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.4s ease;
-}
-
-.pg-card {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 6px;
-  background: #0d2c4f;
-  color: var(--white);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.pg-card-media {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pg-card-info {
-  position: absolute;
-  inset: auto 0 0 0;
+.pg-bento-card {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  background: linear-gradient(180deg, #092542 0%, #071d34 100%);
+  border: 1px solid rgba(142, 197, 255, 0.16);
+  border-radius: 14px;
   padding: 0.85rem;
-  background: linear-gradient(0deg, rgba(13, 44, 79, 0.95) 0%, rgba(13, 44, 79, 0.6) 65%, rgba(13, 44, 79, 0) 100%);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pg-card-number {
-  color: #8ec5ff;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+.pg-bento-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(142, 197, 255, 0.42);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
 }
 
-.pg-card-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  white-space: nowrap;
+.pg-bento-card:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: 2px;
 }
 
-/* Se revelan al ganar protagonismo. */
-.pg-card-text,
-.pg-card-more {
-  display: none;
+.pg-bento-card.is-selected {
+  border-color: rgba(142, 197, 255, 0.55);
 }
 
-.pg-card-text {
+/* Tarjeta principal izquierda: ocupa 2 filas en escritorio */
+@media (min-width: 1024px) {
+  .pg-bento-card.is-featured {
+    grid-row: span 2;
+  }
+}
+
+.pg-bento-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
   overflow: hidden;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  color: #c9dbef;
-  font-size: 0.8rem;
-  line-height: 1.45;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.pg-card-more {
-  align-items: center;
-  max-width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  gap: 0.4rem;
-  margin-top: 0.2rem;
-  color: #8ec5ff;
-  font-size: 0.68rem;
+.pg-bento-card.is-featured .pg-bento-media {
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+  min-height: 280px;
+}
+
+.pg-bento-slot,
+.pg-bento-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pg-bento-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 0.85rem 0.25rem 0.2rem;
+}
+
+.pg-bento-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.pg-bento-title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.25;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: #ffffff;
 }
 
-/* Etiquetas de desarrollo: el escenario ya identifica la imagen del caso. */
-.pg-card .cm-slot-label {
-  display: none;
+.pg-bento-card.is-featured .pg-bento-title {
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
 }
 
-.pg-stage-layer .cm-slot-label {
-  top: auto;
-  bottom: 14px;
-}
-
-/* Tarjeta activa (la que está en el escenario). */
-.pg-card[aria-pressed="true"] {
-  border-color: #8ec5ff;
-  box-shadow: inset 0 0 0 1px #8ec5ff;
-}
-
-.pg-card[aria-pressed="true"] .pg-card-more {
+.pg-bookmark-btn {
+  flex-shrink: 0;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.pg-card-more span {
+.pg-bookmark-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.pg-bookmark-btn.is-active {
+  color: #8ec5ff;
+}
+
+.pg-bento-author {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.pg-author-avatar,
+.pg-author-fallback {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.pg-author-avatar {
+  object-fit: cover;
+}
+
+.pg-author-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(142, 197, 255, 0.2);
+  color: #d9ecff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.pg-author-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pg-bento-desc {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(217, 231, 247, 0.82);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.pg-card:focus-visible {
-  outline: 2px solid var(--white);
-  outline-offset: 3px;
+.pg-bento-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
 
-/* Hover (ratón) y foco: la tarjeta crece y las demás ceden protagonismo. */
-@media (hover: hover) and (min-width: 1024px) {
-  .pg-cards li:hover,
-  .pg-cards li:has(.pg-card:focus-visible) {
-    flex-grow: 2.3;
-  }
+.pg-bento-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: rgba(217, 231, 247, 0.78);
+}
 
-  .pg-cards:hover li:not(:hover) {
-    opacity: 0.62;
-  }
-
-  .pg-cards li:hover .pg-card-media {
-    transform: scale(1.06);
-  }
-
-  .pg-cards li:hover :is(.pg-card-text, .pg-card-more),
-  .pg-card:focus-visible :is(.pg-card-text, .pg-card-more) {
-    display: -webkit-box;
-    animation: pg-fade-up 0.4s ease both;
-  }
-
-  .pg-cards li:hover .pg-card-more,
-  .pg-card:focus-visible .pg-card-more {
-    display: inline-flex;
+@media (max-width: 1199px) and (min-width: 1024px) {
+  .pg-bento-grid {
+    grid-template-columns: 1.2fr repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ---------- Tablet: tarjetas bajo el escenario ---------- */
 @media (max-width: 1023px) {
-  .pg-stage {
-    display: grid;
-    gap: 1.25rem;
-    min-height: 0;
-    overflow: visible;
-    background: none;
-    box-shadow: none;
-  }
-
-  .pg-stage-media {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 6px;
-  }
-
-  .pg-stage-media::after {
-    background: linear-gradient(0deg, rgba(13, 44, 79, 0.6) 0%, rgba(13, 44, 79, 0) 40%);
-  }
-
-  .pg-stage-info,
-  .pg-stage-progress,
-  .pg-cards {
-    position: static;
-  }
-
-  .pg-stage-info {
-    max-width: 640px;
-  }
-
-  .pg-stage-title {
-    font-size: clamp(2.6rem, 8vw, 4rem);
-  }
-
-  .pg-stage-progress {
-    justify-content: space-between;
-  }
-
-  .pg-cards {
-    width: 100%;
-    height: 180px;
+  .pg-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ---------- Móvil: tira táctil de tarjetas ---------- */
-@media (max-width: 759px) {
-  .pg-stage-media {
-    aspect-ratio: 4 / 3;
-  }
-
-  .pg-cards {
-    height: auto;
-    padding-bottom: 0.5rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-  }
-
-  .pg-cards li {
-    flex: 0 0 132px;
-    height: 176px;
-    scroll-snap-align: start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pg-stage-layer.is-entering,
-  .pg-stage-layer.is-entering .cm-media,
-  .pg-stage-title span,
-  .pg-stage-kicker,
-  .pg-stage-facts,
-  .pg-stage-text {
-    animation: none;
-  }
-
-  .pg-cards li,
-  .pg-card-media,
-  .pg-stage-bar span {
-    transition: none;
-  }
-
-  .pg-cards li:hover .pg-card-media {
-    transform: none;
+@media (max-width: 639px) {
+  .pg-bento-grid {
+    grid-template-columns: 1fr;
   }
 }
