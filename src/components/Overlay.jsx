@@ -20,11 +20,13 @@ import Cursos from './Cursos';
 import Certificaciones from './Certificaciones';
 import RutasEstudio from './RutasEstudio';
 import Proyectos from './Proyectos';
+import ProjectDetail from './proyectos/ProjectDetail';
 import StudyLevelDetail from './routes/StudyLevelDetail';
 import { hrefFor, routePath } from './useHashView';
 import { content } from '../data/content';
 import { studyLevels } from '../data/rutasEstudio';
 import { findKit } from '../data/kitsRobotica';
+import { findProject } from '../data/proyectos';
 
 export default function Overlay({
   scrollElement,
@@ -117,6 +119,7 @@ export default function Overlay({
 
   const level = studyLevels.find(item => item.slug === route.level);
   const kit = route.product ? findKit(route.product) : null;
+  const project = route.project ? findProject(route.project) : null;
 
   return (
     <>
@@ -399,7 +402,18 @@ export default function Overlay({
         <Comunidad onNavigate={navigate} />
       )}
 
-      {view === 'proyectos' && <Proyectos onOpenView={openView} />}
+      {view === 'proyectos' && !project && (
+        <Proyectos onOpenView={openView} />
+      )}
+
+      {/* La clave reinicia la ficha (foco y fotografía activa) por proyecto. */}
+      {view === 'proyectos' && project && (
+        <ProjectDetail
+          key={project.id}
+          project={project}
+          onOpenView={openView}
+        />
+      )}
 
       {contactVisited && (
         <Contacto active={view === 'contacto'} />

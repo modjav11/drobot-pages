@@ -1,116 +1,187 @@
 /* ==========================================================
    Vista Proyectos (#/proyectos)
-   Mismo panel azul profundo que tenía «Casos de Éxito» en Comunidad.
    ========================================================== */
+.projects-view,
+.projects-view * {
+  box-sizing: border-box;
+}
+
 .projects-view {
   --focus: #8ec5ff;
 
   position: relative;
-  min-height: calc(100vh - 2 * var(--frame));
-  min-height: calc(100dvh - 2 * var(--frame));
-  margin: var(--frame);
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100vh - 2 * var(--frame, 0px));
+  min-height: calc(100dvh - 2 * var(--frame, 0px));
+  margin: var(--frame, 0px) auto;
   padding:
-    calc(var(--nav-height) + clamp(2rem, 5vw, 4rem))
-    max(5vw, 1.25rem)
-    clamp(4rem, 8vw, 7rem);
+    calc(var(--nav-height, 4.5rem) + clamp(1.5rem, 4vw, 3rem))
+    clamp(1.25rem, 4vw, 3rem)
+    clamp(3.5rem, 7vw, 6rem);
   overflow-x: clip;
-  border-radius: var(--radius);
-  color: var(--white);
+  border-radius: var(--radius, 0px);
+  color: var(--white, #ffffff);
   background:
     radial-gradient(ellipse at 15% 0%, rgba(38, 118, 201, 0.35), transparent 50%),
-    linear-gradient(180deg, var(--deep) 0%, #0d2c4f 100%);
+    linear-gradient(180deg, var(--deep, #082038) 0%, #0d2c4f 100%);
 }
 
 .pj-head,
-.projects-view .pg-stage {
+.projects-view .pg-bento-wrap {
+  width: 100%;
   max-width: 1320px;
   margin-inline: auto;
+  padding-inline: 0.25rem;
+}
+
+.pj-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 1.25rem;
 }
 
 .pj-back {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 44px;
-  margin-bottom: 1.25rem;
+  min-height: 40px;
   color: #c9dbef;
   font-weight: 600;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .pj-back:hover {
-  color: var(--white);
-}
-
-.pj-back:focus-visible {
-  outline-color: var(--white);
+  color: #ffffff;
 }
 
 .pj-head-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: end;
-  column-gap: 1.5rem;
+  gap: 1.5rem;
+  width: 100%;
 }
 
-.pj-head-grid > :first-child {
-  grid-column: 1 / 8;
+.pj-head-title-col {
+  grid-column: 1 / 7;
+  min-width: 0;
 }
 
 .pj-head-copy {
-  grid-column: 8 / 13;
+  grid-column: 7 / 13;
+  min-width: 0;
 }
 
 .projects-view .pj-eyebrow {
+  margin: 0;
   color: #8ec5ff;
 }
 
 .projects-view h1 {
-  margin: 0.75rem 0 0;
-  color: var(--white);
-  font-size: clamp(3rem, 8vw, 7.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  margin: 0.5rem 0 0;
+  color: #ffffff;
+  font-size: clamp(2.75rem, 6.5vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 
 .pj-intro {
   margin: 0;
-  color: #c9dbef;
-  font-size: 1.1rem;
-  line-height: 1.7;
+  color: #d9e8f8;
+  font-size: 1.05rem;
+  line-height: 1.6;
 }
 
 .pj-note {
   display: inline-block;
-  margin: 1rem 0 0;
-  padding: 0.55rem 0.85rem;
+  margin: 0.85rem 0 0;
+  padding: 0.5rem 0.8rem;
   border: 1px dashed rgba(255, 255, 255, 0.35);
-  border-radius: 4px;
-  color: rgba(255, 255, 255, 0.8);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.85);
   font-size: 0.85rem;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
-/* Marca «Texto provisional» (solo desarrollo) sobre fondo oscuro. */
 .projects-view .cm-provisional {
   border-color: rgba(255, 255, 255, 0.4);
   background: transparent;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Invitación a compartir proyectos (mientras no haya publicación en
+   línea, se reciben mediante Contacto). */
+.pj-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  /* Alineado con la cuadrícula (padding-inline: 0.25rem). */
+  width: calc(100% - 0.5rem);
+  max-width: calc(1320px - 0.5rem);
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(142, 197, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(7, 29, 52, 0.7);
+}
+
+.pj-share h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.pj-share p {
+  max-width: 52ch;
+  margin: 0.5rem 0 0;
+  color: #c9dbef;
+  line-height: 1.55;
+}
+
+.pj-share-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid #4b9bff;
+  border-radius: 9px;
+  background: #1d6fd8;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.pj-share-cta:hover {
+  background: #2880f0;
+}
+
+.pj-back:focus-visible,
+.pj-share-cta:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (max-width: 1023px) {
-  .pj-head-grid > :first-child,
+  .pj-head-title-col,
   .pj-head-copy {
     grid-column: 1 / -1;
-  }
-
-  .pj-head-copy {
-    margin-top: 1.25rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pj-back {
+  .pj-back,
+  .pj-share-cta {
     transition: none;
   }
 }
