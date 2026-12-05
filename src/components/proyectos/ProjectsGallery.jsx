@@ -1,22 +1,38 @@
-import { useRef, useState } from 'react';
-import { Bookmark, Eye } from 'lucide-react';
+import { useRef } from 'react';
+import { ArrowUpRight, Bookmark } from 'lucide-react';
 
 import { MediaSlot } from '../comunidad/shared';
-import { pendingProjectText, projectTitle } from '../../data/proyectos';
+import { hrefFor } from '../useHashView';
+import {
+  isDocumented,
+  paragraphs,
+  pendingProjectText,
+  projectTitle,
+} from '../../data/proyectos';
+import { initials } from './projectMedia';
 import './ProjectsGallery.css';
 
-function getInitials(name = 'DR') {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map(part => part[0]?.toUpperCase() ?? '')
-    .join('');
-}
-
-export default function ProjectsGallery({ items = [], onToggleBookmark }) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const cardRefs = useRef([]);
+/**
+ * Galería de proyectos en cuadrícula (bento). Cada tarjeta tiene un único
+ * enlace (el título) que cubre toda la tarjeta y abre el tutorial
+ * (#/proyectos/:slug). El botón «Guardar» es un control independiente,
+ * encima del enlace, y solo aparece en proyectos documentados.
+ *
+ * Teclado: Tab recorre tarjetas y botones; ← → Inicio Fin mueven el foco
+ * entre los enlaces de las tarjetas.
+ */
+export default function ProjectsGallery({
+  items = [],
+  onOpenView,
+  savedSlugs = [],
+  onToggleSave,
+  saveAvailable = true,
+}) {
+  const linkRefs = useRef([]);
+  const featuredIndex = Math.max(
+    0,
+    items.findIndex(item => item.featured)
+  );
 
   function handleKeyDown(event, index) {
     const keys = {
@@ -30,102 +46,109 @@ export default function ProjectsGallery({ items = [], onToggleBookmark }) {
 
     event.preventDefault();
     const next = (keys[event.key] + items.length) % items.length;
-    setSelectedIndex(next);
-    cardRefs.current[next]?.focus();
+    linkRefs.current[next]?.focus();
   }
 
   return (
     <section className="pg-bento-wrap" aria-label="Galería de proyectos">
-      <div className="pg-bento-grid">
+      <ul className="pg-bento-grid">
         {items.map((item, index) => {
           const title = projectTitle(item, index);
-          const isFeatured = index === 0 || Boolean(item.featured);
-          const isSelected = index === selectedIndex;
-          const authorName = item.author || 'Drobot Dev Team';
-          const viewsCount = typeof item.views === 'number' ? item.views : 18 + index * 2;
-          const isBookmarked = Boolean(item.bookmarked);
-          const projectId = item.id ?? `proyecto-${String(index + 1).padStart(2, '0')}`;
+          const documented = isDocumented(item);
+          const isFeatured = index === featuredIndex;
+          const isSaved = savedSlugs.includes(item.slug);
+          const path = `proyectos/${item.slug}`;
+          const summary =
+            item.excerpt ??
+            paragraphs(item.description)[0] ??
+            pendingProjectText.description;
 
           return (
-            <article
-              key={projectId}
-              ref={el => (cardRefs.current[index] = el)}
-              tabIndex={0}
-              className={[
-                'pg-bento-card',
-                isFeatured ? 'is-featured' : '',
-                isSelected ? 'is-selected' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              aria-label={title}
-              onClick={() => setSelectedIndex(index)}
-              onKeyDown={e => handleKeyDown(e, index)}
+            <li
+              key={item.id}
+              className={`pg-bento-item${isFeatured ? ' is-featured' : ''}`}
             >
-              <div className="pg-bento-media">
-                <MediaSlot
-                  media={{ ...item, id: item.mediaId }}
-                  className="pg-bento-slot"
-                  tone="deep"
-                />
-              </div>
-
-              <div className="pg-bento-body">
-                <div className="pg-bento-header">
-                  <h2 className="pg-bento-title">{title}</h2>
-
-                  <button
-                    type="button"
-                    className={`pg-bookmark-btn ${isBookmarked ? 'is-active' : ''}`}
-                    aria-label={
-                      isBookmarked
-                        ? `Quitar ${title} de guardados`
-                        : `Guardar ${title}`
-                    }
-                    aria-pressed={isBookmarked}
-                    onClick={e => {
-                      e.stopPropagation();
-                      onToggleBookmark?.(projectId);
-                    }}
-                  >
-                    <Bookmark
-                      size={18}
-                      fill={isBookmarked ? 'currentColor' : 'none'}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-
-                <div className="pg-bento-author">
-                  {item.authorAvatar ? (
-                    <img
-                      src={item.authorAvatar}
-                      alt={authorName}
-                      className="pg-author-avatar"
-                    />
-                  ) : (
-                    <span className="pg-author-fallback" aria-hidden="true">
-                      {getInitials(authorName)}
-                    </span>
+              <article className="pg-bento-card">
+                <div className="pg-bento-media">
+                  <MediaSlot
+                    media={{ ...item, id: item.mediaId }}
+                    className="pg-bento-slot"
+                    tone="deep"
+                  />
+                  {item.category && (
+                    <span className="pg-bento-category">{item.category}</span>
                   )}
-                  <span className="pg-author-name">{authorName}</span>
                 </div>
 
-                <p className="pg-bento-desc">
-                  {item.description ?? pendingProjectText.description}
-                </p>
+                <div className="pg-bento-body">
+                  <div className="pg-bento-header">
+                    <h2 className="pg-bento-title">
+                      <a
+                        ref={element => (linkRefs.current[index] = element)}
+                        className="pg-bento-link"
+                        href={hrefFor(path)}
+                        onClick={event => onOpenView(event, path)}
+                        onKeyDown={event => handleKeyDown(event, index)}
+                      >
+                        {title}
+                      </a>
+                    </h2>
 
-                <div className="pg-bento-footer">
-                  <span className="pg-bento-views" title="Visualizaciones">
-                    <Eye size={16} aria-hidden="true" />
-                    <span>{viewsCount}</span>
+                    {documented && onToggleSave && (
+                      <button
+                        type="button"
+                        className={`pg-bookmark-btn${isSaved ? ' is-active' : ''}`}
+                        aria-pressed={isSaved}
+                        aria-label={`Guardar ${title} en este navegador`}
+                        title={
+                          saveAvailable
+                            ? isSaved
+                              ? 'Guardado en este navegador'
+                              : 'Guardar en este navegador'
+                            : 'Este navegador no permite guardar'
+                        }
+                        disabled={!saveAvailable}
+                        onClick={() => onToggleSave(item.slug)}
+                      >
+                        <Bookmark
+                          size={18}
+                          fill={isSaved ? 'currentColor' : 'none'}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    )}
+                  </div>
+
+                  {item.author && (
+                    <p className="pg-bento-author">
+                      {item.authorAvatar ? (
+                        <img
+                          src={item.authorAvatar}
+                          alt=""
+                          className="pg-author-avatar"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="pg-author-fallback" aria-hidden="true">
+                          {initials(item.author)}
+                        </span>
+                      )}
+                      <span className="pg-author-name">{item.author}</span>
+                    </p>
+                  )}
+
+                  <p className="pg-bento-desc">{summary}</p>
+
+                  <span className="pg-bento-more" aria-hidden="true">
+                    {documented ? 'Ver tutorial' : 'Ver proyecto'}
+                    <ArrowUpRight size={15} />
                   </span>
                 </div>
-              </div>
-            </article>
+              </article>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }

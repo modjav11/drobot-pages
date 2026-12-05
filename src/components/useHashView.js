@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 
 import { studyLevels } from '../data/rutasEstudio';
 import { publishedKits } from '../data/kitsRobotica';
+import { publishedProjects } from '../data/proyectos';
 
 /* ==========================================================
    Router de la SPA (hash). Todo el análisis de rutas vive aquí.
@@ -16,14 +17,14 @@ import { publishedKits } from '../data/kitsRobotica';
      #/academia/certificaciones         Certificaciones
      #/rutas-estudio[/:nivel]           Rutas de estudio (área de Academia)
      #/comunidad                        Comunidad
-     #/proyectos                        Proyectos
+     #/proyectos[/:proyecto]            Proyectos y tutorial de cada uno
      #/contacto                         Contacto
 
    Redirecciones (replaceState, sin entradas extra en el historial):
      #/servicios  → #/productos
      #/cursos     → #/academia/modulos
      #/nosotros   → Inicio, sección #acerca
-     nivel o producto desconocido → página padre
+     nivel, producto o proyecto desconocido → página padre
      cualquier otra ruta desconocida → Inicio
    ========================================================== */
 
@@ -54,7 +55,10 @@ const VIEWS = {
     values: () => STUDY_LEVELS.map(level => level.id),
   },
   comunidad: {},
-  proyectos: {},
+  proyectos: {
+    param: 'project',
+    values: () => publishedProjects().map(project => project.slug),
+  },
   contacto: {},
 };
 
@@ -65,7 +69,13 @@ const LEGACY = {
   nosotros: { path: 'home', section: 'acerca' },
 };
 
-const HOME = { view: 'home', level: null, product: null, page: null };
+const HOME = {
+  view: 'home',
+  level: null,
+  product: null,
+  page: null,
+  project: null,
+};
 
 /** Ruta → clave comparable («rutas-estudio/secundaria»). */
 export function routePath(route) {
